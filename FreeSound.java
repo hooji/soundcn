@@ -15,1399 +15,1398 @@ import java.nio.file.Path;
  * Auto-generated from soundcn registry.json (Kenney CC0 entries only).
  * Source pack: https://kenney.nl - License: CC0 (Public Domain).
  *
- * Each constant carries the bare .ogg filename. play() resolves it by
- * first checking ./sounds/<filename> on disk, then falling back to the
- * classpath resource /sounds/<filename>.
+ * Each constant carries the bare .wav filename. Audio was losslessly
+ * decoded from the original Vorbis .ogg into 16-bit signed PCM WAV so
+ * javax.sound.sampled can play it without any third-party SPI.
  *
- * Note: javax.sound.sampled does not decode Ogg Vorbis out of the box.
- * Add an OGG service provider (e.g. com.github.umjammer:vorbis-spi) to
- * the classpath for play() to work.
+ * play() resolves the file by first checking ./sounds/<filename> on disk,
+ * then falling back to the classpath resource /sounds/<filename>.
  */
 public enum FreeSound {
     /** Arcade Mode - A short, energetic fanfare announcing the start of an arcade game mode, often featuring retro elements. */
-    ARCADE_MODE("arcade-mode.ogg"),
+    ARCADE_MODE("arcade-mode.wav"),
     /** Back 001 - A very quick, subtle sound effect suitable for navigating back in a UI or undoing a simple action. */
-    BACK_001("back-001.ogg"),
+    BACK_001("back-001.wav"),
     /** Back 002 - A slightly more pronounced but still short sound for navigating back or cancelling an action in a UI. */
-    BACK_002("back-002.ogg"),
+    BACK_002("back-002.wav"),
     /** Back 003 - A brief, crisp sound indicating a backward navigation or an action reversal within an application. */
-    BACK_003("back-003.ogg"),
+    BACK_003("back-003.wav"),
     /** Back 004 - A concise sound effect for going back in a sequence or returning to a prior state in an interface. */
-    BACK_004("back-004.ogg"),
+    BACK_004("back-004.wav"),
     /** Battle Mode - An impactful, intense sound effect signifying the initiation of a battle sequence or a competitive game mode. */
-    BATTLE_MODE("battle-mode.ogg"),
+    BATTLE_MODE("battle-mode.wav"),
     /** Begin - An inspiring and clear sound effect marking the start of a game, level, or significant activity. */
-    BEGIN("begin.ogg"),
+    BEGIN("begin.wav"),
     /** Belt Handle 1 - A subtle, mechanical click or adjustment sound, suitable for interacting with a virtual belt or strap handle. */
-    BELT_HANDLE_1("belt-handle-1.ogg"),
+    BELT_HANDLE_1("belt-handle-1.wav"),
     /** Belt Handle 2 - A distinct, slightly more prominent mechanical sound for operating a belt or strap handle, suggesting a firm action. */
-    BELT_HANDLE_2("belt-handle-2.ogg"),
+    BELT_HANDLE_2("belt-handle-2.wav"),
     /** Bong 001 - A short, resonant 'bong' sound, useful for a clear, attention-grabbing notification or an important alert. */
-    BONG_001("bong-001.ogg"),
+    BONG_001("bong-001.wav"),
     /** Book Close - A soft, conclusive thud indicating the closing of a virtual book or document within an interface. */
-    BOOK_CLOSE("book-close.ogg"),
+    BOOK_CLOSE("book-close.wav"),
     /** Book Flip 1 - A gentle, quick page-turning sound, ideal for navigating through virtual book pages or scrolling content. */
-    BOOK_FLIP_1("book-flip-1.ogg"),
+    BOOK_FLIP_1("book-flip-1.wav"),
     /** Book Flip 2 - A distinct, medium-paced sound of a page being flipped, suggesting a deliberate action in a digital book or catalog. */
-    BOOK_FLIP_2("book-flip-2.ogg"),
+    BOOK_FLIP_2("book-flip-2.wav"),
     /** Book Flip 3 - A quick, crisp page-turning sound, suitable for rapid page navigation or content scrolling in a virtual book. */
-    BOOK_FLIP_3("book-flip-3.ogg"),
+    BOOK_FLIP_3("book-flip-3.wav"),
     /** Book Open - A soft, inviting sound indicating the opening of a virtual book or accessing new content. */
-    BOOK_OPEN("book-open.ogg"),
+    BOOK_OPEN("book-open.wav"),
     /** Book Place 1 - A soft thud or gentle drop sound, perfect for placing a virtual book or item onto a surface. */
-    BOOK_PLACE_1("book-place-1.ogg"),
+    BOOK_PLACE_1("book-place-1.wav"),
     /** Book Place 2 - A slightly more pronounced impact sound for placing a virtual book or object, conveying a definite placement. */
-    BOOK_PLACE_2("book-place-2.ogg"),
+    BOOK_PLACE_2("book-place-2.wav"),
     /** Book Place 3 - A concise sound effect for placing a virtual book, indicating a quick and secure positioning of an item. */
-    BOOK_PLACE_3("book-place-3.ogg"),
+    BOOK_PLACE_3("book-place-3.wav"),
     /** Card Fan 1 - A gentle, quick fanning sound of virtual cards, suitable for showing a hand of cards or quick selection. */
-    CARD_FAN_1("card-fan-1.ogg"),
+    CARD_FAN_1("card-fan-1.wav"),
     /** Card Fan 2 - A more extended and distinct fanning sound of multiple cards, ideal for presenting a full hand or larger card collection. */
-    CARD_FAN_2("card-fan-2.ogg"),
+    CARD_FAN_2("card-fan-2.wav"),
     /** Card Place 1 - A subtle thud as a single virtual card is placed onto a surface, ideal for casual card games. */
-    CARD_PLACE_1("card-place-1.ogg"),
+    CARD_PLACE_1("card-place-1.wav"),
     /** Card Place 2 - A clear, short sound of a virtual card being placed, suggesting a deliberate and firm action in a card game. */
-    CARD_PLACE_2("card-place-2.ogg"),
+    CARD_PLACE_2("card-place-2.wav"),
     /** Card Place 3 - A distinct, medium-length sound of a virtual card being positioned, indicating a considered placement. */
-    CARD_PLACE_3("card-place-3.ogg"),
+    CARD_PLACE_3("card-place-3.wav"),
     /** Card Place 4 - An extended, subtle sound of a virtual card being placed, useful for a smooth, unhurried placement animation. */
-    CARD_PLACE_4("card-place-4.ogg"),
+    CARD_PLACE_4("card-place-4.wav"),
     /** Card Shove 1 - A quick, decisive sound of a virtual card being shoved or pushed, suitable for repositioning or discarding. */
-    CARD_SHOVE_1("card-shove-1.ogg"),
+    CARD_SHOVE_1("card-shove-1.wav"),
     /** Card Shove 2 - A distinct, firm sound of a virtual card being shoved, implying a more forceful or confident action. */
-    CARD_SHOVE_2("card-shove-2.ogg"),
+    CARD_SHOVE_2("card-shove-2.wav"),
     /** Card Shove 3 - A short, clear sound of a card being briskly shoved, useful for rapid card manipulation actions. */
-    CARD_SHOVE_3("card-shove-3.ogg"),
+    CARD_SHOVE_3("card-shove-3.wav"),
     /** Card Shove 4 - A slightly extended and crisp sound of a card being shoved, perfect for a deliberate and audible card movement. */
-    CARD_SHOVE_4("card-shove-4.ogg"),
+    CARD_SHOVE_4("card-shove-4.wav"),
     /** Card Shuffle - The sound of virtual cards being shuffled, creating an authentic atmosphere for card games or randomizing elements. */
-    CARD_SHUFFLE("card-shuffle.ogg"),
+    CARD_SHUFFLE("card-shuffle.wav"),
     /** Card Slide 1 - A quick, subtle slide sound for a single virtual card, ideal for minor adjustments or moving cards gently. */
-    CARD_SLIDE_1("card-slide-1.ogg"),
+    CARD_SLIDE_1("card-slide-1.wav"),
     /** Card Slide 2 - A distinct, short sliding sound for a virtual card, suggesting a deliberate movement or placement. */
-    CARD_SLIDE_2("card-slide-2.ogg"),
+    CARD_SLIDE_2("card-slide-2.wav"),
     /** Card Slide 3 - A smooth, medium-length sliding sound for a virtual card, suitable for an unhurried, controlled movement. */
-    CARD_SLIDE_3("card-slide-3.ogg"),
+    CARD_SLIDE_3("card-slide-3.wav"),
     /** Card Slide 4 - A quick, soft slide sound for a virtual card, perfect for swift and quiet card movements. */
-    CARD_SLIDE_4("card-slide-4.ogg"),
+    CARD_SLIDE_4("card-slide-4.wav"),
     /** Card Slide 5 - A clear, concise sliding sound for a virtual card, indicating a decisive and efficient movement. */
-    CARD_SLIDE_5("card-slide-5.ogg"),
+    CARD_SLIDE_5("card-slide-5.wav"),
     /** Card Slide 6 - A smooth, distinct sliding sound for a virtual card, suitable for a controlled and audible repositioning. */
-    CARD_SLIDE_6("card-slide-6.ogg"),
+    CARD_SLIDE_6("card-slide-6.wav"),
     /** Card Slide 7 - A slightly extended, gentle sliding sound for a virtual card, suggesting a deliberate but unforced movement. */
-    CARD_SLIDE_7("card-slide-7.ogg"),
+    CARD_SLIDE_7("card-slide-7.wav"),
     /** Card Slide 8 - A prolonged, smooth sliding sound for a virtual card, ideal for long-distance card movements or sweeping actions. */
-    CARD_SLIDE_8("card-slide-8.ogg"),
+    CARD_SLIDE_8("card-slide-8.wav"),
     /** Cards Pack Open 1 - A distinct ripping or tearing sound indicating the opening of a virtual card pack, often used for revealing new items. */
-    CARDS_PACK_OPEN_1("cards-pack-open-1.ogg"),
+    CARDS_PACK_OPEN_1("cards-pack-open-1.wav"),
     /** Cards Pack Open 2 - A slightly softer, more subtle sound for opening a virtual card pack, for a less dramatic reveal of content. */
-    CARDS_PACK_OPEN_2("cards-pack-open-2.ogg"),
+    CARDS_PACK_OPEN_2("cards-pack-open-2.wav"),
     /** Cards Pack Take Out 1 - A subtle rustling sound as virtual cards are taken out of a pack, ideal for confirming card retrieval. */
-    CARDS_PACK_TAKE_OUT_1("cards-pack-take-out-1.ogg"),
+    CARDS_PACK_TAKE_OUT_1("cards-pack-take-out-1.wav"),
     /** Cards Pack Take Out 2 - A crisp, short sound of cards being taken out of a pack, ideal for a UI action confirming selection or removal of an item from a collection. */
-    CARDS_PACK_TAKE_OUT_2("cards-pack-take-out-2.ogg"),
+    CARDS_PACK_TAKE_OUT_2("cards-pack-take-out-2.wav"),
     /** Championship Mode - An impactful, declarative sound announcing a "championship mode," perfect for the start of a special game event or activation of a premium feature. */
-    CHAMPIONSHIP_MODE("championship-mode.ogg"),
+    CHAMPIONSHIP_MODE("championship-mode.wav"),
     /** Chip Lay 1 - A subtle, quick sound of a single chip being laid down, suitable for placing an item, confirming a small selection, or a subtle UI interaction in a game. */
-    CHIP_LAY_1("chip-lay-1.ogg"),
+    CHIP_LAY_1("chip-lay-1.wav"),
     /** Chip Lay 2 - A clear, distinct sound of a single chip being laid down, ideal for confirming a selection, placing a token, or a moderate UI interaction. */
-    CHIP_LAY_2("chip-lay-2.ogg"),
+    CHIP_LAY_2("chip-lay-2.wav"),
     /** Chip Lay 3 - A slightly more prominent sound of a single chip being laid down, suitable for a game action like placing a bet or confirming an important choice. */
-    CHIP_LAY_3("chip-lay-3.ogg"),
+    CHIP_LAY_3("chip-lay-3.wav"),
     /** Chips Collide 1 - A brief, light sound of chips colliding, useful for subtle feedback when items briefly touch or for a minor physics interaction in a UI. */
-    CHIPS_COLLIDE_1("chips-collide-1.ogg"),
+    CHIPS_COLLIDE_1("chips-collide-1.wav"),
     /** Chips Collide 2 - A quick, clear sound of chips colliding, appropriate for a short interaction where items bump or for a distinct feedback in a game inventory. */
-    CHIPS_COLLIDE_2("chips-collide-2.ogg"),
+    CHIPS_COLLIDE_2("chips-collide-2.wav"),
     /** Chips Collide 3 - A more pronounced, short sound of chips colliding, useful for confirming an item merge or a more impactful physics feedback in a game. */
-    CHIPS_COLLIDE_3("chips-collide-3.ogg"),
+    CHIPS_COLLIDE_3("chips-collide-3.wav"),
     /** Chips Collide 4 - A sharp, concise sound of chips colliding, best for a quick, responsive feedback like a UI element snapping into place or a rapid item interaction. */
-    CHIPS_COLLIDE_4("chips-collide-4.ogg"),
+    CHIPS_COLLIDE_4("chips-collide-4.wav"),
     /** Chips Handle 1 - A drawn-out sound of chips being handled, suitable for a UI action indicating items being shuffled, sorted, or a multi-item selection process. */
-    CHIPS_HANDLE_1("chips-handle-1.ogg"),
+    CHIPS_HANDLE_1("chips-handle-1.wav"),
     /** Chips Handle 2 - A moderately extended sound of chips being handled, good for feedback during a drag-and-drop operation involving multiple items or a brief shuffling animation. */
-    CHIPS_HANDLE_2("chips-handle-2.ogg"),
+    CHIPS_HANDLE_2("chips-handle-2.wav"),
     /** Chips Handle 3 - A short, distinct sound of chips being briefly handled, ideal for a quick selection of multiple items or a rapid inventory movement. */
-    CHIPS_HANDLE_3("chips-handle-3.ogg"),
+    CHIPS_HANDLE_3("chips-handle-3.wav"),
     /** Chips Handle 4 - A clean, medium-length sound of chips being handled, useful for confirming a group of items being moved or a moderate shuffling action in a game. */
-    CHIPS_HANDLE_4("chips-handle-4.ogg"),
+    CHIPS_HANDLE_4("chips-handle-4.wav"),
     /** Chips Handle 5 - A more extensive sound of chips being handled, perfect for a longer animation involving item organization, a complex drag-and-drop, or a dealer shuffling cards. */
-    CHIPS_HANDLE_5("chips-handle-5.ogg"),
+    CHIPS_HANDLE_5("chips-handle-5.wav"),
     /** Chips Handle 6 - A distinct, medium-length sound of chips being handled, good for a game action involving the manipulation of several game pieces or a substantial inventory update. */
-    CHIPS_HANDLE_6("chips-handle-6.ogg"),
+    CHIPS_HANDLE_6("chips-handle-6.wav"),
     /** Chips Stack 1 - A crisp, quick sound of chips stacking, ideal for confirming a single item added to a pile, a small increment in a counter, or a game piece stacking. */
-    CHIPS_STACK_1("chips-stack-1.ogg"),
+    CHIPS_STACK_1("chips-stack-1.wav"),
     /** Chips Stack 2 - A very quick, light sound of chips stacking, perfect for rapid accumulation of items, a fast increment, or a subtle success cue. */
-    CHIPS_STACK_2("chips-stack-2.ogg"),
+    CHIPS_STACK_2("chips-stack-2.wav"),
     /** Chips Stack 3 - A slightly more pronounced sound of chips stacking, suitable for a noticeable increment, a game action involving building a stack, or adding a significant item. */
-    CHIPS_STACK_3("chips-stack-3.ogg"),
+    CHIPS_STACK_3("chips-stack-3.wav"),
     /** Chips Stack 4 - A clean, quick sound of chips stacking, useful for general item accumulation, a simple counter update, or a basic game stacking mechanic. */
-    CHIPS_STACK_4("chips-stack-4.ogg"),
+    CHIPS_STACK_4("chips-stack-4.wav"),
     /** Chips Stack 5 - A very short, crisp sound of chips stacking, ideal for extremely fast feedback when items are added in quick succession or for a minimal stacking interaction. */
-    CHIPS_STACK_5("chips-stack-5.ogg"),
+    CHIPS_STACK_5("chips-stack-5.wav"),
     /** Chips Stack 6 - A clear, concise sound of chips stacking, perfect for a straightforward item addition, a clear increment, or a simple game stacking action. */
-    CHIPS_STACK_6("chips-stack-6.ogg"),
+    CHIPS_STACK_6("chips-stack-6.wav"),
     /** Choose Your Character - A short, impactful vocal prompt "Choose Your Character," designed for a game's selection screen where the user needs to pick a player. */
-    CHOOSE_YOUR_CHARACTER("choose-your-character.ogg"),
+    CHOOSE_YOUR_CHARACTER("choose-your-character.wav"),
     /** Chop - A sharp, percussive chopping sound, suitable for a destructive action, an item being cut, or a quick, decisive action in a game UI. */
-    CHOP("chop.ogg"),
+    CHOP("chop.wav"),
     /** Click 001 - A very short, high-pitched click sound, ideal for a light, responsive button press or a subtle interactive element. */
-    CLICK_001("click-001.ogg"),
+    CLICK_001("click-001.wav"),
     /** Click 002 - An extremely brief and subtle click, perfect for minimal, unobtrusive feedback on very rapid UI interactions or background processes. */
-    CLICK_002("click-002.ogg"),
+    CLICK_002("click-002.wav"),
     /** Click 003 - A minuscule, barely audible click, best used for ultra-subtle feedback on fast, repetitive actions where sound needs to be present but not distracting. */
-    CLICK_003("click-003.ogg"),
+    CLICK_003("click-003.wav"),
     /** Click 004 - A very short and sharp click, suitable for responsive UI elements, confirmation of small selections, or quick toggles. */
-    CLICK_004("click-004.ogg"),
+    CLICK_004("click-004.wav"),
     /** Click 005 - An extremely short, faint click, ideal for the most delicate UI interactions or as a nearly silent confirmation for rapid input. */
-    CLICK_005("click-005.ogg"),
+    CLICK_005("click-005.wav"),
     /** Close 001 - A swift, crisp sound of a UI element closing, suitable for dismissing a modal, collapsing a menu, or closing a small window. */
-    CLOSE_001("close-001.ogg"),
+    CLOSE_001("close-001.wav"),
     /** Close 002 - A distinct, smooth sound of a UI element closing, ideal for closing a dialog box, a panel, or a larger interactive component. */
-    CLOSE_002("close-002.ogg"),
+    CLOSE_002("close-002.wav"),
     /** Close 003 - A gentle, soft sound of a UI element closing, appropriate for a less abrupt dismissal of a notification, a tooltip, or a subtle panel. */
-    CLOSE_003("close-003.ogg"),
+    CLOSE_003("close-003.wav"),
     /** Close 004 - A slightly extended, fluid sound of a UI element closing, suitable for closing a significant section, an application, or a more elaborate modal. */
-    CLOSE_004("close-004.ogg"),
+    CLOSE_004("close-004.wav"),
     /** Cloth 1 - A light, rustling sound of cloth, useful for subtle background ambiance in a textile-themed UI, or for minor character movement in a game. */
-    CLOTH_1("cloth-1.ogg"),
+    CLOTH_1("cloth-1.wav"),
     /** Cloth 2 - A distinct, moderate rustling sound of cloth, suitable for character actions like equipping an item, or dynamic UI elements like opening a fabric-like menu. */
-    CLOTH_2("cloth-2.ogg"),
+    CLOTH_2("cloth-2.wav"),
     /** Cloth 3 - A clear, slightly longer rustling sound of cloth, ideal for more pronounced character interactions, or UI transitions involving a curtain-like effect. */
-    CLOTH_3("cloth-3.ogg"),
+    CLOTH_3("cloth-3.wav"),
     /** Cloth 4 - A short, sharp sound of cloth, useful for quick character movements or sudden UI element shifts that have a fabric texture. */
-    CLOTH_4("cloth-4.ogg"),
+    CLOTH_4("cloth-4.wav"),
     /** Cloth Belt - A sound of a cloth belt being handled, suitable for character customization UI feedback when selecting or adjusting clothing accessories. */
-    CLOTH_BELT("cloth-belt.ogg"),
+    CLOTH_BELT("cloth-belt.wav"),
     /** Cloth Belt 2 - A distinct, slightly longer sound of a cloth belt being handled, ideal for confirming a more significant clothing item equipped or a character animation involving a belt. */
-    CLOTH_BELT_2("cloth-belt-2.ogg"),
+    CLOTH_BELT_2("cloth-belt-2.wav"),
     /** Combo - An energetic, celebratory sound indicating a successful combination or sequence of actions in a game, perfect for rewarding player achievement. */
-    COMBO("combo.ogg"),
+    COMBO("combo.wav"),
     /** Combo Breaker - A dramatic, impactful sound signaling the interruption or end of a combo sequence, ideal for feedback in a competitive game when a player's streak is broken. */
-    COMBO_BREAKER("combo-breaker.ogg"),
+    COMBO_BREAKER("combo-breaker.wav"),
     /** Computer Noise 000 - A consistent, low-level computer humming noise, suitable for ambient background sound in a tech-themed UI or a sci-fi game setting. */
-    COMPUTER_NOISE_000("computer-noise-000.ogg"),
+    COMPUTER_NOISE_000("computer-noise-000.wav"),
     /** Computer Noise 001 - A distinct, slightly varied computer humming noise, ideal for more active background ambiance in a data processing screen or a technological interface. */
-    COMPUTER_NOISE_001("computer-noise-001.ogg"),
+    COMPUTER_NOISE_001("computer-noise-001.wav"),
     /** Computer Noise 002 - A nuanced computer noise with subtle variations, useful for creating a dynamic tech-themed background that hints at ongoing processes. */
-    COMPUTER_NOISE_002("computer-noise-002.ogg"),
+    COMPUTER_NOISE_002("computer-noise-002.wav"),
     /** Computer Noise 003 - A complex computer noise featuring multiple layers and subtle movements, perfect for an immersive tech environment or a deep system interface. */
-    COMPUTER_NOISE_003("computer-noise-003.ogg"),
+    COMPUTER_NOISE_003("computer-noise-003.wav"),
     /** Confirmation 001 - A crisp, positive sound indicating a successful action or confirmation, ideal for completing a form, saving settings, or a general positive feedback. */
-    CONFIRMATION_001("confirmation-001.ogg"),
+    CONFIRMATION_001("confirmation-001.wav"),
     /** Confirmation 002 - A slightly longer and more melodic confirmation sound, suitable for important achievements, completed transactions, or significant positive outcomes. */
-    CONFIRMATION_002("confirmation-002.ogg"),
+    CONFIRMATION_002("confirmation-002.wav"),
     /** Confirmation 003 - A gentle, yet clear confirmation sound, ideal for subtle affirmations, minor task completions, or acknowledging user input without being intrusive. */
-    CONFIRMATION_003("confirmation-003.ogg"),
+    CONFIRMATION_003("confirmation-003.wav"),
     /** Confirmation 004 - A warm, resonant confirmation sound, perfect for reassuring users of successful operations, major progress, or successful purchases. */
-    CONFIRMATION_004("confirmation-004.ogg"),
+    CONFIRMATION_004("confirmation-004.wav"),
     /** Creak 1 - A short, distinct creaking sound, useful for subtle environmental feedback in a game, or for a UI element that suggests age or mechanical movement. */
-    CREAK_1("creak-1.ogg"),
+    CREAK_1("creak-1.wav"),
     /** Creak 2 - A longer, more pronounced creaking sound, suitable for significant environmental interactions, a heavy door opening, or a UI element that visually implies weight or difficulty. */
-    CREAK_2("creak-2.ogg"),
+    CREAK_2("creak-2.wav"),
     /** Creak 3 - A short, distinct wooden creak, ideal for indicating a subtle state change, an item appearing, or a gentle UI reveal. */
-    CREAK_3("creak-3.ogg"),
+    CREAK_3("creak-3.wav"),
     /** Deathmatch - An intense, aggressive sound indicating a high-stakes event or the start of a competitive game mode, suitable for a game UI to signify a battle beginning. */
-    DEATHMATCH("deathmatch.ogg"),
+    DEATHMATCH("deathmatch.wav"),
     /** Dice Grab 1 - The sound of several dice being picked up or gathered, perfect for a game UI when a player prepares to roll, or selects dice. */
-    DICE_GRAB_1("dice-grab-1.ogg"),
+    DICE_GRAB_1("dice-grab-1.wav"),
     /** Dice Grab 2 - A clear sound of multiple dice being quickly grabbed, suitable for a game UI action like collecting dice for a re-roll or selecting them to play. */
-    DICE_GRAB_2("dice-grab-2.ogg"),
+    DICE_GRAB_2("dice-grab-2.wav"),
     /** Dice Shake 1 - A rhythmic rattling of dice being shaken, excellent for a game UI to build anticipation before a dice roll. */
-    DICE_SHAKE_1("dice-shake-1.ogg"),
+    DICE_SHAKE_1("dice-shake-1.wav"),
     /** Dice Shake 2 - A medium-length sound of dice being shaken, suitable for game interfaces to indicate the start of a player's turn or a roll action. */
-    DICE_SHAKE_2("dice-shake-2.ogg"),
+    DICE_SHAKE_2("dice-shake-2.wav"),
     /** Dice Shake 3 - A prolonged and pronounced sound of multiple dice being shaken vigorously, ideal for adding dramatic flair to a crucial dice roll in a game UI. */
-    DICE_SHAKE_3("dice-shake-3.ogg"),
+    DICE_SHAKE_3("dice-shake-3.wav"),
     /** Dice Throw 1 - A distinct sound of dice being thrown and landing, perfect for confirming a dice roll action in a game UI. */
-    DICE_THROW_1("dice-throw-1.ogg"),
+    DICE_THROW_1("dice-throw-1.wav"),
     /** Dice Throw 2 - A quick and sharp sound of dice being thrown and settling, great for providing immediate feedback after a dice roll in a game. */
-    DICE_THROW_2("dice-throw-2.ogg"),
+    DICE_THROW_2("dice-throw-2.wav"),
     /** Dice Throw 3 - A clear, concise sound of dice being thrown and landing, suitable for a game UI to indicate the completion of a dice-rolling event. */
-    DICE_THROW_3("dice-throw-3.ogg"),
+    DICE_THROW_3("dice-throw-3.wav"),
     /** Die Throw 1 - The sound of a single die being thrown and landing, suitable for a game UI when a solo die roll is required or confirmed. */
-    DIE_THROW_1("die-throw-1.ogg"),
+    DIE_THROW_1("die-throw-1.wav"),
     /** Die Throw 2 - A distinct sound of a single die being thrown and coming to rest, perfect for a game UI to provide clear feedback for an individual die roll. */
-    DIE_THROW_2("die-throw-2.ogg"),
+    DIE_THROW_2("die-throw-2.wav"),
     /** Die Throw 3 - A light, singular die throw sound, useful for subtle feedback in a game UI where a single die is rolled. */
-    DIE_THROW_3("die-throw-3.ogg"),
+    DIE_THROW_3("die-throw-3.wav"),
     /** Die Throw 4 - A very quick and sharp sound of a single die being thrown, ideal for rapid feedback on a small die roll action in a game UI. */
-    DIE_THROW_4("die-throw-4.ogg"),
+    DIE_THROW_4("die-throw-4.wav"),
     /** Door Close 000 - A generic and subtle sound of a door closing, useful for UI elements that represent closing a section or completing a task, like a modal closing or form submission. */
-    DOOR_CLOSE_000("door-close-000.ogg"),
+    DOOR_CLOSE_000("door-close-000.wav"),
     /** Door Close 001 - A distinct sound of a door closing, suitable for signifying the completion of a process or a specific UI panel collapsing. */
-    DOOR_CLOSE_001("door-close-001.ogg"),
+    DOOR_CLOSE_001("door-close-001.wav"),
     /** Door Close 002 - A quiet and definitive sound of a door closing, fitting for UI interactions that finalize an action or close a significant component without being intrusive. */
-    DOOR_CLOSE_002("door-close-002.ogg"),
+    DOOR_CLOSE_002("door-close-002.wav"),
     /** Door Close 1 - A clear and solid sound of a door closing, suitable for actions like submitting a form, closing a modal, or saving settings in an application. */
-    DOOR_CLOSE_1("door-close-1.ogg"),
+    DOOR_CLOSE_1("door-close-1.wav"),
     /** Door Close 2 - A slightly heavier sound of a door closing, indicating a more substantial closing action or a significant UI element being dismissed. */
-    DOOR_CLOSE_2("door-close-2.ogg"),
+    DOOR_CLOSE_2("door-close-2.wav"),
     /** Door Close 3 - A distinct and resonant sound of a door closing, ideal for emphasizing the closure of a major section or a critical action in an application. */
-    DOOR_CLOSE_3("door-close-3.ogg"),
+    DOOR_CLOSE_3("door-close-3.wav"),
     /** Door Close 4 - A sharp, quick sound of a door closing, good for providing concise feedback when an element is closed or minimized. */
-    DOOR_CLOSE_4("door-close-4.ogg"),
+    DOOR_CLOSE_4("door-close-4.wav"),
     /** Door Open 000 - A subtle sound of a door opening, useful for UI elements that reveal content or open new sections, like a menu expanding or a modal appearing. */
-    DOOR_OPEN_000("door-open-000.ogg"),
+    DOOR_OPEN_000("door-open-000.wav"),
     /** Door Open 001 - A distinct sound of a door opening, suitable for signifying the initiation of a process or a specific UI panel expanding. */
-    DOOR_OPEN_001("door-open-001.ogg"),
+    DOOR_OPEN_001("door-open-001.wav"),
     /** Door Open 002 - A quiet and definitive sound of a door opening, fitting for UI interactions that initiate an action or open a significant component without being intrusive. */
-    DOOR_OPEN_002("door-open-002.ogg"),
+    DOOR_OPEN_002("door-open-002.wav"),
     /** Door Open 1 - A clear and solid sound of a door opening, suitable for actions like opening a new view, navigating to a different section, or revealing a detailed panel. */
-    DOOR_OPEN_1("door-open-1.ogg"),
+    DOOR_OPEN_1("door-open-1.wav"),
     /** Door Open 2 - A slightly more substantial sound of a door opening, indicating a more significant opening action or a prominent UI element being introduced. */
-    DOOR_OPEN_2("door-open-2.ogg"),
+    DOOR_OPEN_2("door-open-2.wav"),
     /** Draw Knife 1 - The sound of a knife being drawn or unsheathed, suitable for a game UI to indicate weapon selection, item equipped, or an action requiring a sharp object. */
-    DRAW_KNIFE_1("draw-knife-1.ogg"),
+    DRAW_KNIFE_1("draw-knife-1.wav"),
     /** Draw Knife 2 - A clean and quick sound of a knife being drawn, perfect for game UIs to confirm equipping a blade or selecting it from an inventory. */
-    DRAW_KNIFE_2("draw-knife-2.ogg"),
+    DRAW_KNIFE_2("draw-knife-2.wav"),
     /** Draw Knife 3 - A distinct metallic sound of a knife being drawn from its scabbard, great for game UIs to confirm a weapon change or an attack preparation. */
-    DRAW_KNIFE_3("draw-knife-3.ogg"),
+    DRAW_KNIFE_3("draw-knife-3.wav"),
     /** Drop 001 - A small, light dropping sound, ideal for subtle UI feedback like a successful drag-and-drop, an item disappearing, or a gentle error. */
-    DROP_001("drop-001.ogg"),
+    DROP_001("drop-001.wav"),
     /** Drop 002 - A light, quick dropping sound, suitable for confirming a drag-and-drop action or indicating an item has been placed in a UI. */
-    DROP_002("drop-002.ogg"),
+    DROP_002("drop-002.wav"),
     /** Drop 003 - A very light and brief dropping sound, best for discreet UI feedback for minor actions or items being added/removed. */
-    DROP_003("drop-003.ogg"),
+    DROP_003("drop-003.wav"),
     /** Drop 004 - A slightly more pronounced but still light dropping sound, useful for confirming an item has been dropped into a specific area or a successful interaction. */
-    DROP_004("drop-004.ogg"),
+    DROP_004("drop-004.wav"),
     /** Drop Leather - The distinct sound of a piece of leather dropping, suitable for inventory management in games when equipping or unequipping leather items. */
-    DROP_LEATHER("drop-leather.ogg"),
+    DROP_LEATHER("drop-leather.wav"),
     /** Engine Circular 000 - A continuous, low hum of a circular engine, suitable as a background ambient sound for a complex machinery interface, simulation, or futuristic app. */
-    ENGINE_CIRCULAR_000("engine-circular-000.ogg"),
+    ENGINE_CIRCULAR_000("engine-circular-000.wav"),
     /** Engine Circular 001 - A steady, circular engine hum with a subtle mechanical texture, ideal for providing consistent background audio in a UI for machinery or sci-fi environments. */
-    ENGINE_CIRCULAR_001("engine-circular-001.ogg"),
+    ENGINE_CIRCULAR_001("engine-circular-001.wav"),
     /** Engine Circular 002 - A consistent, mid-frequency circular engine hum, useful for ambient feedback in a UI that involves processing, background operations, or technology. */
-    ENGINE_CIRCULAR_002("engine-circular-002.ogg"),
+    ENGINE_CIRCULAR_002("engine-circular-002.wav"),
     /** Engine Circular 003 - A smooth, continuous circular engine hum, perfect for a subtle and immersive background sound in an app with ongoing tasks or a futuristic theme. */
-    ENGINE_CIRCULAR_003("engine-circular-003.ogg"),
+    ENGINE_CIRCULAR_003("engine-circular-003.wav"),
     /** Engine Circular 004 - A deep, resonant circular engine hum, providing a powerful ambient background for heavy machinery UIs, industrial applications, or game environments. */
-    ENGINE_CIRCULAR_004("engine-circular-004.ogg"),
+    ENGINE_CIRCULAR_004("engine-circular-004.wav"),
     /** Error 001 - A short, sharp error sound, suitable for immediate feedback on minor input validation failures or quick alerts. */
-    ERROR_001("error-001.ogg"),
+    ERROR_001("error-001.wav"),
     /** Error 002 - A brief, distinct error sound, ideal for acknowledging an incorrect action or a failed operation in a UI. */
-    ERROR_002("error-002.ogg"),
+    ERROR_002("error-002.wav"),
     /** Error 003 - A more drawn-out and noticeable error sound, useful for emphasizing a significant error or a critical system warning. */
-    ERROR_003("error-003.ogg"),
+    ERROR_003("error-003.wav"),
     /** Error 004 - A very short and quick error beep, best for subtle feedback on a minor, non-blocking issue or a quick tap on an invalid area. */
-    ERROR_004("error-004.ogg"),
+    ERROR_004("error-004.wav"),
     /** Error 005 - A medium-length, clear error sound, suitable for form validation failures or indicating that an action cannot be completed. */
-    ERROR_005("error-005.ogg"),
+    ERROR_005("error-005.wav"),
     /** Error 006 - A clear and slightly resonant error sound, effective for signaling a medium-severity problem or a failed input submission. */
-    ERROR_006("error-006.ogg"),
+    ERROR_006("error-006.wav"),
     /** Error 007 - A concise and immediate error sound, perfect for quick feedback when a user attempts an invalid action in an interactive UI. */
-    ERROR_007("error-007.ogg"),
+    ERROR_007("error-007.wav"),
     /** Error 008 - A short, simple error tone, useful for discreetly informing the user of a minor error or an disallowed action. */
-    ERROR_008("error-008.ogg"),
+    ERROR_008("error-008.wav"),
     /** Explosion Crunch 000 - A sharp, impactful explosion followed by a crunchy debris sound, ideal for a game UI to signify a major destruction event or a critical failure. */
-    EXPLOSION_CRUNCH_000("explosion-crunch-000.ogg"),
+    EXPLOSION_CRUNCH_000("explosion-crunch-000.wav"),
     /** Explosion Crunch 001 - A robust explosion sound with a distinct crunch of debris, suitable for game UIs to indicate a powerful hit, a large destruction, or a significant game event. */
-    EXPLOSION_CRUNCH_001("explosion-crunch-001.ogg"),
+    EXPLOSION_CRUNCH_001("explosion-crunch-001.wav"),
     /** Explosion Crunch 002 - An impactful explosion followed by a settling crunch, perfect for a game UI to denote a successful destructive action or a significant environmental change. */
-    EXPLOSION_CRUNCH_002("explosion-crunch-002.ogg"),
+    EXPLOSION_CRUNCH_002("explosion-crunch-002.wav"),
     /** Explosion Crunch 003 - This sound is a deep, impactful crunch that signifies a destructive event, ideal for communicating a critical error, failed action, or a significant negative impact within a game or application. */
-    EXPLOSION_CRUNCH_003("explosion-crunch-003.ogg"),
+    EXPLOSION_CRUNCH_003("explosion-crunch-003.wav"),
     /** Explosion Crunch 004 - This sound is a powerful, breaking crunch effect suitable for indicating a major system failure, an irreversible destructive action, or an emphatic negative confirmation in a dramatic UI. */
-    EXPLOSION_CRUNCH_004("explosion-crunch-004.ogg"),
+    EXPLOSION_CRUNCH_004("explosion-crunch-004.wav"),
     /** Fight - This sound implies a struggle or combat, suitable for indicating an ongoing conflict, a challenge initiation, or an engaging interaction state in a game or competitive application. */
-    FIGHT("fight.ogg"),
+    FIGHT("fight.wav"),
     /** Flawless Victory - This sound is an emphatic and celebratory declaration of perfect success, ideal for confirming a complete and unblemished achievement or a high-score milestone in a game or achievement system. */
-    FLAWLESS_VICTORY("flawless-victory.ogg"),
+    FLAWLESS_VICTORY("flawless-victory.wav"),
     /** Footstep 00 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_00("footstep-00.ogg"),
+    FOOTSTEP_00("footstep-00.wav"),
     /** Footstep 01 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_01("footstep-01.ogg"),
+    FOOTSTEP_01("footstep-01.wav"),
     /** Footstep 02 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_02("footstep-02.ogg"),
+    FOOTSTEP_02("footstep-02.wav"),
     /** Footstep 03 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_03("footstep-03.ogg"),
+    FOOTSTEP_03("footstep-03.wav"),
     /** Footstep 04 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_04("footstep-04.ogg"),
+    FOOTSTEP_04("footstep-04.wav"),
     /** Footstep 05 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_05("footstep-05.ogg"),
+    FOOTSTEP_05("footstep-05.wav"),
     /** Footstep 06 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_06("footstep-06.ogg"),
+    FOOTSTEP_06("footstep-06.wav"),
     /** Footstep 07 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_07("footstep-07.ogg"),
+    FOOTSTEP_07("footstep-07.wav"),
     /** Footstep 08 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_08("footstep-08.ogg"),
+    FOOTSTEP_08("footstep-08.wav"),
     /** Footstep 09 - A generic, light footstep sound, suitable for indicating movement, progress through steps, or character locomotion in an interactive environment. */
-    FOOTSTEP_09("footstep-09.ogg"),
+    FOOTSTEP_09("footstep-09.wav"),
     /** Footstep Carpet 000 - A soft, muffled footstep sound on carpet, useful for conveying quiet movement, stealth, or navigation in a tranquil indoor environment. */
-    FOOTSTEP_CARPET_000("footstep-carpet-000.ogg"),
+    FOOTSTEP_CARPET_000("footstep-carpet-000.wav"),
     /** Footstep Carpet 001 - A soft, muffled footstep sound on carpet, useful for conveying quiet movement, stealth, or navigation in a tranquil indoor environment. */
-    FOOTSTEP_CARPET_001("footstep-carpet-001.ogg"),
+    FOOTSTEP_CARPET_001("footstep-carpet-001.wav"),
     /** Footstep Carpet 002 - A soft, muffled footstep sound on carpet, useful for conveying quiet movement, stealth, or navigation in a tranquil indoor environment. */
-    FOOTSTEP_CARPET_002("footstep-carpet-002.ogg"),
+    FOOTSTEP_CARPET_002("footstep-carpet-002.wav"),
     /** Footstep Carpet 003 - A soft, muffled footstep sound on carpet, useful for conveying quiet movement, stealth, or navigation in a tranquil indoor environment. */
-    FOOTSTEP_CARPET_003("footstep-carpet-003.ogg"),
+    FOOTSTEP_CARPET_003("footstep-carpet-003.wav"),
     /** Footstep Carpet 004 - A soft, muffled footstep sound on carpet, useful for conveying quiet movement, stealth, or navigation in a tranquil indoor environment. */
-    FOOTSTEP_CARPET_004("footstep-carpet-004.ogg"),
+    FOOTSTEP_CARPET_004("footstep-carpet-004.wav"),
     /** Footstep Concrete 000 - A firm, distinct footstep sound on concrete, suitable for indicating clear movement, determined progress, or navigation in an urban or industrial setting. */
-    FOOTSTEP_CONCRETE_000("footstep-concrete-000.ogg"),
+    FOOTSTEP_CONCRETE_000("footstep-concrete-000.wav"),
     /** Footstep Concrete 001 - A firm, distinct footstep sound on concrete, suitable for indicating clear movement, determined progress, or navigation in an urban or industrial setting. */
-    FOOTSTEP_CONCRETE_001("footstep-concrete-001.ogg"),
+    FOOTSTEP_CONCRETE_001("footstep-concrete-001.wav"),
     /** Footstep Concrete 002 - A firm, distinct footstep sound on concrete, suitable for indicating clear movement, determined progress, or navigation in an urban or industrial setting. */
-    FOOTSTEP_CONCRETE_002("footstep-concrete-002.ogg"),
+    FOOTSTEP_CONCRETE_002("footstep-concrete-002.wav"),
     /** Footstep Concrete 003 - A firm, distinct footstep sound on concrete, suitable for indicating clear movement, determined progress, or navigation in an urban or industrial setting. */
-    FOOTSTEP_CONCRETE_003("footstep-concrete-003.ogg"),
+    FOOTSTEP_CONCRETE_003("footstep-concrete-003.wav"),
     /** Footstep Concrete 004 - A firm, distinct footstep sound on concrete, suitable for indicating clear movement, determined progress, or navigation in an urban or industrial setting. */
-    FOOTSTEP_CONCRETE_004("footstep-concrete-004.ogg"),
+    FOOTSTEP_CONCRETE_004("footstep-concrete-004.wav"),
     /** Footstep Grass 000 - A rustling footstep sound on grass, useful for conveying outdoor movement, exploration, or navigation in a natural, open environment. */
-    FOOTSTEP_GRASS_000("footstep-grass-000.ogg"),
+    FOOTSTEP_GRASS_000("footstep-grass-000.wav"),
     /** Footstep Grass 001 - A rustling footstep sound on grass, useful for conveying outdoor movement, exploration, or navigation in a natural, open environment. */
-    FOOTSTEP_GRASS_001("footstep-grass-001.ogg"),
+    FOOTSTEP_GRASS_001("footstep-grass-001.wav"),
     /** Footstep Grass 002 - A rustling footstep sound on grass, useful for conveying outdoor movement, exploration, or navigation in a natural, open environment. */
-    FOOTSTEP_GRASS_002("footstep-grass-002.ogg"),
+    FOOTSTEP_GRASS_002("footstep-grass-002.wav"),
     /** Footstep Grass 003 - A rustling footstep sound on grass, useful for conveying outdoor movement, exploration, or navigation in a natural, open environment. */
-    FOOTSTEP_GRASS_003("footstep-grass-003.ogg"),
+    FOOTSTEP_GRASS_003("footstep-grass-003.wav"),
     /** Footstep Grass 004 - A rustling footstep sound on grass, useful for conveying outdoor movement, exploration, or navigation in a natural, open environment. */
-    FOOTSTEP_GRASS_004("footstep-grass-004.ogg"),
+    FOOTSTEP_GRASS_004("footstep-grass-004.wav"),
     /** Footstep Snow 000 - A crunching footstep sound on snow, suitable for indicating cold environment movement, winter exploration, or navigation in a frosty setting. */
-    FOOTSTEP_SNOW_000("footstep-snow-000.ogg"),
+    FOOTSTEP_SNOW_000("footstep-snow-000.wav"),
     /** Footstep Snow 001 - A crunching footstep sound on snow, suitable for indicating cold environment movement, winter exploration, or navigation in a frosty setting. */
-    FOOTSTEP_SNOW_001("footstep-snow-001.ogg"),
+    FOOTSTEP_SNOW_001("footstep-snow-001.wav"),
     /** Footstep Snow 002 - A crunching footstep sound on snow, suitable for indicating cold environment movement, winter exploration, or navigation in a frosty setting. */
-    FOOTSTEP_SNOW_002("footstep-snow-002.ogg"),
+    FOOTSTEP_SNOW_002("footstep-snow-002.wav"),
     /** Footstep Snow 003 - A crunching footstep sound on snow, suitable for indicating cold environment movement, winter exploration, or navigation in a frosty setting. */
-    FOOTSTEP_SNOW_003("footstep-snow-003.ogg"),
+    FOOTSTEP_SNOW_003("footstep-snow-003.wav"),
     /** Footstep Snow 004 - A crunching footstep sound on snow, suitable for indicating cold environment movement, winter exploration, or navigation in a frosty setting. */
-    FOOTSTEP_SNOW_004("footstep-snow-004.ogg"),
+    FOOTSTEP_SNOW_004("footstep-snow-004.wav"),
     /** Footstep Wood 000 - A resonant footstep sound on wood, ideal for indicating indoor movement, exploration in a cozy setting, or navigation on a wooden surface. */
-    FOOTSTEP_WOOD_000("footstep-wood-000.ogg"),
+    FOOTSTEP_WOOD_000("footstep-wood-000.wav"),
     /** Footstep Wood 001 - A resonant footstep sound on wood, ideal for indicating indoor movement, exploration in a cozy setting, or navigation on a wooden surface. */
-    FOOTSTEP_WOOD_001("footstep-wood-001.ogg"),
+    FOOTSTEP_WOOD_001("footstep-wood-001.wav"),
     /** Footstep Wood 002 - A resonant footstep sound on wood, ideal for indicating indoor movement, exploration in a cozy setting, or navigation on a wooden surface. */
-    FOOTSTEP_WOOD_002("footstep-wood-002.ogg"),
+    FOOTSTEP_WOOD_002("footstep-wood-002.wav"),
     /** Footstep Wood 003 - A resonant footstep sound on wood, ideal for indicating indoor movement, exploration in a cozy setting, or navigation on a wooden surface. */
-    FOOTSTEP_WOOD_003("footstep-wood-003.ogg"),
+    FOOTSTEP_WOOD_003("footstep-wood-003.wav"),
     /** Footstep Wood 004 - A resonant footstep sound on wood, ideal for indicating indoor movement, exploration in a cozy setting, or navigation on a wooden surface. */
-    FOOTSTEP_WOOD_004("footstep-wood-004.ogg"),
+    FOOTSTEP_WOOD_004("footstep-wood-004.wav"),
     /** Force Field 000 - A futuristic, energetic force field sound, suitable for indicating activation or deactivation of a protective barrier, a shield, or a technological boundary in a sci-fi interface. */
-    FORCE_FIELD_000("force-field-000.ogg"),
+    FORCE_FIELD_000("force-field-000.wav"),
     /** Force Field 001 - A futuristic, energetic force field sound, suitable for indicating activation or deactivation of a protective barrier, a shield, or a technological boundary in a sci-fi interface. */
-    FORCE_FIELD_001("force-field-001.ogg"),
+    FORCE_FIELD_001("force-field-001.wav"),
     /** Force Field 002 - A futuristic, energetic force field sound, suitable for indicating activation or deactivation of a protective barrier, a shield, or a technological boundary in a sci-fi interface. */
-    FORCE_FIELD_002("force-field-002.ogg"),
+    FORCE_FIELD_002("force-field-002.wav"),
     /** Force Field 003 - A futuristic, energetic force field sound, suitable for indicating activation or deactivation of a protective barrier, a shield, or a technological boundary in a sci-fi interface. */
-    FORCE_FIELD_003("force-field-003.ogg"),
+    FORCE_FIELD_003("force-field-003.wav"),
     /** Force Field 004 - A futuristic, energetic force field sound, suitable for indicating activation or deactivation of a protective barrier, a shield, or a technological boundary in a sci-fi interface. */
-    FORCE_FIELD_004("force-field-004.ogg"),
+    FORCE_FIELD_004("force-field-004.wav"),
     /** Glass 001 - A clear, sharp glass sound, useful for indicating a fragile interaction, a breaking event, or a delicate UI element state change. */
-    GLASS_001("glass-001.ogg"),
+    GLASS_001("glass-001.wav"),
     /** Glass 002 - A clear, sharp glass sound, useful for indicating a fragile interaction, a breaking event, or a delicate UI element state change. */
-    GLASS_002("glass-002.ogg"),
+    GLASS_002("glass-002.wav"),
     /** Glass 003 - A clear, sharp glass sound, useful for indicating a fragile interaction, a breaking event, or a delicate UI element state change. */
-    GLASS_003("glass-003.ogg"),
+    GLASS_003("glass-003.wav"),
     /** Glass 004 - A clear, sharp glass sound, useful for indicating a fragile interaction, a breaking event, or a delicate UI element state change. */
-    GLASS_004("glass-004.ogg"),
+    GLASS_004("glass-004.wav"),
     /** Glass 005 - A clear, sharp glass sound, useful for indicating a fragile interaction, a breaking event, or a delicate UI element state change. */
-    GLASS_005("glass-005.ogg"),
+    GLASS_005("glass-005.wav"),
     /** Glass 006 - A clear, sharp glass sound, useful for indicating a fragile interaction, a breaking event, or a delicate UI element state change. */
-    GLASS_006("glass-006.ogg"),
+    GLASS_006("glass-006.wav"),
     /** Glitch 001 - A very short, sharp digital stutter, ideal for indicating a minor system error or a quick transition effect. */
-    GLITCH_001("glitch-001.ogg"),
+    GLITCH_001("glitch-001.wav"),
     /** Glitch 002 - A slightly longer, more pronounced digital disruption, suitable for signaling a moderate system issue or a strong UI state change. */
-    GLITCH_002("glitch-002.ogg"),
+    GLITCH_002("glitch-002.wav"),
     /** Glitch 003 - A very brief and subtle digital artifact, perfect for indicating a fleeting data anomaly or a quick, almost imperceptible UI flicker. */
-    GLITCH_003("glitch-003.ogg"),
+    GLITCH_003("glitch-003.wav"),
     /** Glitch 004 - A distinct digital breaking sound, well-suited for highlighting a significant but temporary system instability or a transformative UI action. */
-    GLITCH_004("glitch-004.ogg"),
+    GLITCH_004("glitch-004.wav"),
     /** Handle Coins - The sound of multiple coins being handled or gathered, ideal for indicating currency collection, item acquisition, or a successful monetary transaction in a game or app. */
-    HANDLE_COINS("handle-coins.ogg"),
+    HANDLE_COINS("handle-coins.wav"),
     /** Handle Coins 2 - A lighter, quicker sound of coins being handled, perfect for small currency gains, minor purchases, or gentle monetary feedback. */
-    HANDLE_COINS_2("handle-coins-2.ogg"),
+    HANDLE_COINS_2("handle-coins-2.wav"),
     /** Handle Small Leather - The distinct rustle of small leather being handled, suitable for opening or closing a wallet, bag, or accessing a small item within a UI. */
-    HANDLE_SMALL_LEATHER("handle-small-leather.ogg"),
+    HANDLE_SMALL_LEATHER("handle-small-leather.wav"),
     /** Handle Small Leather 2 - A slightly different, perhaps quicker or more pronounced, rustle of small leather, ideal for confirming a selection or a brief interaction with a leather-bound UI element. */
-    HANDLE_SMALL_LEATHER_2("handle-small-leather-2.ogg"),
+    HANDLE_SMALL_LEATHER_2("handle-small-leather-2.wav"),
     /** High Down - A high-pitched sound that smoothly descends in tone, perfect for indicating a UI element closing, a dropdown menu retracting, or a process completing downwards. */
-    HIGH_DOWN("high-down.ogg"),
+    HIGH_DOWN("high-down.wav"),
     /** High Up - A high-pitched sound that smoothly ascends in tone, excellent for signifying a UI element opening, a new item appearing, or a process initiating upwards. */
-    HIGH_UP("high-up.ogg"),
+    HIGH_UP("high-up.wav"),
     /** Hold - A sustained, neutral tone or drone, suitable for indicating a persistent state, a loading screen, or a continuous background process in an application. */
-    HOLD("hold.ogg"),
+    HOLD("hold.wav"),
     /** Impact Bell Heavy 000 - A deep, resonating heavy bell impact, ideal for signaling a significant achievement, a grand success, or a major event notification. */
-    IMPACT_BELL_HEAVY_000("impact-bell-heavy-000.ogg"),
+    IMPACT_BELL_HEAVY_000("impact-bell-heavy-000.wav"),
     /** Impact Bell Heavy 001 - A strong, weighty bell impact with a sustained ring, suitable for confirming a critical action, a substantial success, or a prominent game event. */
-    IMPACT_BELL_HEAVY_001("impact-bell-heavy-001.ogg"),
+    IMPACT_BELL_HEAVY_001("impact-bell-heavy-001.wav"),
     /** Impact Bell Heavy 002 - A clear, heavy bell strike with a moderate sustain, good for indicating a significant milestone, a successful mission, or a noticeable achievement. */
-    IMPACT_BELL_HEAVY_002("impact-bell-heavy-002.ogg"),
+    IMPACT_BELL_HEAVY_002("impact-bell-heavy-002.wav"),
     /** Impact Bell Heavy 003 - A deliberate, heavy bell toll, perfect for marking a major completion, a profound revelation, or a powerful success in a UI or game context. */
-    IMPACT_BELL_HEAVY_003("impact-bell-heavy-003.ogg"),
+    IMPACT_BELL_HEAVY_003("impact-bell-heavy-003.wav"),
     /** Impact Bell Heavy 004 - A concise, heavy bell strike with a quick decay, excellent for affirming a strong selection or a rapid but significant action completion. */
-    IMPACT_BELL_HEAVY_004("impact-bell-heavy-004.ogg"),
+    IMPACT_BELL_HEAVY_004("impact-bell-heavy-004.wav"),
     /** Impact Generic Light 000 - A quick, light, and general impact sound, ideal for subtle button presses, menu selections, or minor UI interactions. */
-    IMPACT_GENERIC_LIGHT_000("impact-generic-light-000.ogg"),
+    IMPACT_GENERIC_LIGHT_000("impact-generic-light-000.wav"),
     /** Impact Generic Light 001 - A very brief and soft generic impact, perfect for quick, understated UI feedback like a small tap or a minor state change. */
-    IMPACT_GENERIC_LIGHT_001("impact-generic-light-001.ogg"),
+    IMPACT_GENERIC_LIGHT_001("impact-generic-light-001.wav"),
     /** Impact Generic Light 002 - A distinct but light generic impact, suitable for confirming a default selection or a general interaction that requires clear but not heavy feedback. */
-    IMPACT_GENERIC_LIGHT_002("impact-generic-light-002.ogg"),
+    IMPACT_GENERIC_LIGHT_002("impact-generic-light-002.wav"),
     /** Impact Generic Light 003 - A short, airy, and light impact, great for indicating a fleeting interaction, a transient status update, or a quick UI element appearance. */
-    IMPACT_GENERIC_LIGHT_003("impact-generic-light-003.ogg"),
+    IMPACT_GENERIC_LIGHT_003("impact-generic-light-003.wav"),
     /** Impact Generic Light 004 - A clean, light, and unobtrusive impact sound, ideal for background UI actions, minor confirmations, or non-critical system feedback. */
-    IMPACT_GENERIC_LIGHT_004("impact-generic-light-004.ogg"),
+    IMPACT_GENERIC_LIGHT_004("impact-generic-light-004.wav"),
     /** Impact Glass Heavy 000 - A sharp, resonating heavy glass impact, useful for indicating a fragile but significant break, a critical error, or a powerful UI state change. */
-    IMPACT_GLASS_HEAVY_000("impact-glass-heavy-000.ogg"),
+    IMPACT_GLASS_HEAVY_000("impact-glass-heavy-000.wav"),
     /** Impact Glass Heavy 001 - A forceful, sustained heavy glass impact, perfect for signaling a major UI element shattering, a critical failure, or a dramatic reveal. */
-    IMPACT_GLASS_HEAVY_001("impact-glass-heavy-001.ogg"),
+    IMPACT_GLASS_HEAVY_001("impact-glass-heavy-001.wav"),
     /** Impact Glass Heavy 002 - A clear, heavy glass strike with a pronounced decay, suitable for a decisive UI element breaking, a solid error feedback, or a strong negative confirmation. */
-    IMPACT_GLASS_HEAVY_002("impact-glass-heavy-002.ogg"),
+    IMPACT_GLASS_HEAVY_002("impact-glass-heavy-002.wav"),
     /** Impact Glass Heavy 003 - A concise, heavy glass crack, ideal for a quick, impactful notification of something breaking or a sharp error message. */
-    IMPACT_GLASS_HEAVY_003("impact-glass-heavy-003.ogg"),
+    IMPACT_GLASS_HEAVY_003("impact-glass-heavy-003.wav"),
     /** Impact Glass Heavy 004 - A deep, shattering heavy glass impact, excellent for indicating a complete breakdown, a significant loss, or a powerful destructive action in a UI. */
-    IMPACT_GLASS_HEAVY_004("impact-glass-heavy-004.ogg"),
+    IMPACT_GLASS_HEAVY_004("impact-glass-heavy-004.wav"),
     /** Impact Glass Light 000 - A delicate, light glass tap, perfect for subtle UI feedback like a menu selection, a small item interaction, or a gentle touch. */
-    IMPACT_GLASS_LIGHT_000("impact-glass-light-000.ogg"),
+    IMPACT_GLASS_LIGHT_000("impact-glass-light-000.wav"),
     /** Impact Glass Light 001 - A very soft and brief light glass ping, suitable for minor confirmations, transient states, or elegant UI element highlights. */
-    IMPACT_GLASS_LIGHT_001("impact-glass-light-001.ogg"),
+    IMPACT_GLASS_LIGHT_001("impact-glass-light-001.wav"),
     /** Impact Glass Light 002 - A crisp, light glass sound, ideal for confirming a selection or a brief interaction with a transparent or polished UI component. */
-    IMPACT_GLASS_LIGHT_002("impact-glass-light-002.ogg"),
+    IMPACT_GLASS_LIGHT_002("impact-glass-light-002.wav"),
     /** Impact Glass Light 003 - A short, airy light glass click, perfect for quick navigation, subtle menu transitions, or a gentle acknowledgement of user input. */
-    IMPACT_GLASS_LIGHT_003("impact-glass-light-003.ogg"),
+    IMPACT_GLASS_LIGHT_003("impact-glass-light-003.wav"),
     /** Impact Glass Light 004 - A clean, light glass 'clink', suitable for a precise UI element interaction, a minor success, or a refined confirmation. */
-    IMPACT_GLASS_LIGHT_004("impact-glass-light-004.ogg"),
+    IMPACT_GLASS_LIGHT_004("impact-glass-light-004.wav"),
     /** Impact Glass Medium 000 - A moderate glass impact with a distinct resonance, ideal for confirming a medium-importance action, an item drop, or a noticeable UI state change. */
-    IMPACT_GLASS_MEDIUM_000("impact-glass-medium-000.ogg"),
+    IMPACT_GLASS_MEDIUM_000("impact-glass-medium-000.wav"),
     /** Impact Glass Medium 001 - A balanced glass strike, neither too light nor too heavy, perfect for general object interactions, inventory management, or standard UI confirmations. */
-    IMPACT_GLASS_MEDIUM_001("impact-glass-medium-001.ogg"),
+    IMPACT_GLASS_MEDIUM_001("impact-glass-medium-001.wav"),
     /** Impact Glass Medium 002 - A clear, mid-range glass impact, well-suited for a clear acknowledgment of input or a substantial but not critical UI interaction. */
-    IMPACT_GLASS_MEDIUM_002("impact-glass-medium-002.ogg"),
+    IMPACT_GLASS_MEDIUM_002("impact-glass-medium-002.wav"),
     /** Impact Glass Medium 003 - A firm but not aggressive glass impact, ideal for indicating a successful submission, an item being placed, or a clear step in a process. */
-    IMPACT_GLASS_MEDIUM_003("impact-glass-medium-003.ogg"),
+    IMPACT_GLASS_MEDIUM_003("impact-glass-medium-003.wav"),
     /** Impact Glass Medium 004 - A resonant, medium glass hit, perfect for signaling a key event, an item being equipped, or a significant selection in a UI. */
-    IMPACT_GLASS_MEDIUM_004("impact-glass-medium-004.ogg"),
+    IMPACT_GLASS_MEDIUM_004("impact-glass-medium-004.wav"),
     /** Impact Metal 000 - A general metallic impact sound, suitable for standard button clicks, item interactions, or generic feedback in a UI. */
-    IMPACT_METAL_000("impact-metal-000.ogg"),
+    IMPACT_METAL_000("impact-metal-000.wav"),
     /** Impact Metal 001 - A slightly brighter metallic impact with a clear ring, ideal for confirming a selection or a successful interaction with a metallic UI element. */
-    IMPACT_METAL_001("impact-metal-001.ogg"),
+    IMPACT_METAL_001("impact-metal-001.wav"),
     /** Impact Metal 002 - A quick, clean metallic tap, perfect for rapid UI interactions, quick selections, or a responsive feedback for a button press. */
-    IMPACT_METAL_002("impact-metal-002.ogg"),
+    IMPACT_METAL_002("impact-metal-002.wav"),
     /** Impact Metal 003 - A deeper, more resonant metallic impact, suitable for a more significant button press, a sturdy object interaction, or a solid confirmation. */
-    IMPACT_METAL_003("impact-metal-003.ogg"),
+    IMPACT_METAL_003("impact-metal-003.wav"),
     /** Impact Metal 004 - A short, sharp metallic 'clink', excellent for a precise UI interaction, a minor success, or a clear but brief feedback. */
-    IMPACT_METAL_004("impact-metal-004.ogg"),
+    IMPACT_METAL_004("impact-metal-004.wav"),
     /** Impact Metal Heavy 000 - A distinct, heavy metallic thud, suitable for indicating a strong impact, a robust action, or a significant, weighty UI confirmation. */
-    IMPACT_METAL_HEAVY_000("impact-metal-heavy-000.ogg"),
+    IMPACT_METAL_HEAVY_000("impact-metal-heavy-000.wav"),
     /** Impact Metal Heavy 001 - A powerful, resonant heavy metal impact, ideal for signaling a major event, a critical success, or a destructive action in a game or application. */
-    IMPACT_METAL_HEAVY_001("impact-metal-heavy-001.ogg"),
+    IMPACT_METAL_HEAVY_001("impact-metal-heavy-001.wav"),
     /** Impact Metal Heavy 002 - A very brief and solid heavy metal clang, perfect for a quick, decisive action or a strong, immediate confirmation in a UI. */
-    IMPACT_METAL_HEAVY_002("impact-metal-heavy-002.ogg"),
+    IMPACT_METAL_HEAVY_002("impact-metal-heavy-002.wav"),
     /** Impact Metal Heavy 003 - A deep, sustained heavy metal strike, suitable for a substantial completion, a significant drop, or a powerful game feedback. */
-    IMPACT_METAL_HEAVY_003("impact-metal-heavy-003.ogg"),
+    IMPACT_METAL_HEAVY_003("impact-metal-heavy-003.wav"),
     /** Impact Metal Heavy 004 - A short, commanding heavy metal hit, excellent for a forceful selection, a critical action completion, or a strong acknowledgment. */
-    IMPACT_METAL_HEAVY_004("impact-metal-heavy-004.ogg"),
+    IMPACT_METAL_HEAVY_004("impact-metal-heavy-004.wav"),
     /** Impact Metal Light 000 - A delicate, light metallic tap, perfect for subtle UI interactions, small button presses, or a gentle acknowledgment. */
-    IMPACT_METAL_LIGHT_000("impact-metal-light-000.ogg"),
+    IMPACT_METAL_LIGHT_000("impact-metal-light-000.wav"),
     /** Impact Metal Light 001 - A quick, crisp light metallic click, suitable for rapid menu navigation, minor selections, or a responsive feedback for transient states. */
-    IMPACT_METAL_LIGHT_001("impact-metal-light-001.ogg"),
+    IMPACT_METAL_LIGHT_001("impact-metal-light-001.wav"),
     /** Impact Metal Light 002 - A clean, light metallic sound, ideal for confirming a default selection or a general interaction that requires clear but unobtrusive feedback. */
-    IMPACT_METAL_LIGHT_002("impact-metal-light-002.ogg"),
+    IMPACT_METAL_LIGHT_002("impact-metal-light-002.wav"),
     /** Impact Metal Light 003 - A slightly longer, airy light metallic ping, perfect for indicating a brief process completion, a status update, or a successful minor action. */
-    IMPACT_METAL_LIGHT_003("impact-metal-light-003.ogg"),
+    IMPACT_METAL_LIGHT_003("impact-metal-light-003.wav"),
     /** Impact Metal Light 004 - This is a light, crisp metallic hit, ideal for confirming a minor selection or marking a successful, subtle interaction. */
-    IMPACT_METAL_LIGHT_004("impact-metal-light-004.ogg"),
+    IMPACT_METAL_LIGHT_004("impact-metal-light-004.wav"),
     /** Impact Metal Medium 000 - This sound features a distinct medium-strength metallic clang, suitable for confirming an action or highlighting an important UI element. */
-    IMPACT_METAL_MEDIUM_000("impact-metal-medium-000.ogg"),
+    IMPACT_METAL_MEDIUM_000("impact-metal-medium-000.wav"),
     /** Impact Metal Medium 001 - A sharp, medium metallic strike sound, perfect for conveying a decisive action or a successful, impactful interaction in an application. */
-    IMPACT_METAL_MEDIUM_001("impact-metal-medium-001.ogg"),
+    IMPACT_METAL_MEDIUM_001("impact-metal-medium-001.wav"),
     /** Impact Metal Medium 002 - This is a brief, medium metallic impact, useful for confirming a quick user input or providing feedback for a small, successful interaction. */
-    IMPACT_METAL_MEDIUM_002("impact-metal-medium-002.ogg"),
+    IMPACT_METAL_MEDIUM_002("impact-metal-medium-002.wav"),
     /** Impact Metal Medium 003 - A robust, medium metallic thud, suitable for indicating a successful submission, a prominent button press, or a moderate game event. */
-    IMPACT_METAL_MEDIUM_003("impact-metal-medium-003.ogg"),
+    IMPACT_METAL_MEDIUM_003("impact-metal-medium-003.wav"),
     /** Impact Metal Medium 004 - A very short, punchy metallic hit of medium intensity, excellent for immediate feedback on quick UI actions like toggles or selections. */
-    IMPACT_METAL_MEDIUM_004("impact-metal-medium-004.ogg"),
+    IMPACT_METAL_MEDIUM_004("impact-metal-medium-004.wav"),
     /** Impact Mining 000 - A deep, resonant impact sound reminiscent of striking stone or a heavy dig, ideal for game actions like mining, construction, or significant progress markers. */
-    IMPACT_MINING_000("impact-mining-000.ogg"),
+    IMPACT_MINING_000("impact-mining-000.wav"),
     /** Impact Mining 001 - This sound offers a powerful, sustained impact evocative of heavy excavation, well-suited for game mechanics involving resource gathering or large-scale destruction. */
-    IMPACT_MINING_001("impact-mining-001.ogg"),
+    IMPACT_MINING_001("impact-mining-001.wav"),
     /** Impact Mining 002 - A gritty, prolonged mining impact sound, perfect for conveying the effort and outcome of a significant strike in a resource-management or simulation game. */
-    IMPACT_MINING_002("impact-mining-002.ogg"),
+    IMPACT_MINING_002("impact-mining-002.wav"),
     /** Impact Mining 003 - A forceful, echoing mining impact, excellent for dramatic game events, breaking significant objects, or marking major accomplishments within an app. */
-    IMPACT_MINING_003("impact-mining-003.ogg"),
+    IMPACT_MINING_003("impact-mining-003.wav"),
     /** Impact Mining 004 - This sound is a substantial, slightly gritty mining impact, suitable for confirmation of a large action or a rewarding material collection in a game. */
-    IMPACT_MINING_004("impact-mining-004.ogg"),
+    IMPACT_MINING_004("impact-mining-004.wav"),
     /** Impact Plank Medium 000 - A solid, medium-strength wooden thud, well-suited for UI elements that simulate physical objects, like closing a drawer or dropping an item in a game inventory. */
-    IMPACT_PLANK_MEDIUM_000("impact-plank-medium-000.ogg"),
+    IMPACT_PLANK_MEDIUM_000("impact-plank-medium-000.wav"),
     /** Impact Plank Medium 001 - This sound is a crisp, medium wooden impact, ideal for interactive UI elements that have a tactile, material feel, such as wooden buttons or menu selections. */
-    IMPACT_PLANK_MEDIUM_001("impact-plank-medium-001.ogg"),
+    IMPACT_PLANK_MEDIUM_001("impact-plank-medium-001.wav"),
     /** Impact Plank Medium 002 - A distinct, medium-force wooden knock, useful for drawing attention to a new UI element appearing or indicating a successful action completion in a natural, grounded way. */
-    IMPACT_PLANK_MEDIUM_002("impact-plank-medium-002.ogg"),
+    IMPACT_PLANK_MEDIUM_002("impact-plank-medium-002.wav"),
     /** Impact Plank Medium 003 - This sound provides a warm, medium wooden thud, suitable for less jarring confirmations or interactions where a softer, more organic feel is desired. */
-    IMPACT_PLANK_MEDIUM_003("impact-plank-medium-003.ogg"),
+    IMPACT_PLANK_MEDIUM_003("impact-plank-medium-003.wav"),
     /** Impact Plank Medium 004 - A clean, medium wooden hit, ideal for providing clear feedback for button presses, object placements, or general interactive elements within a themed application. */
-    IMPACT_PLANK_MEDIUM_004("impact-plank-medium-004.ogg"),
+    IMPACT_PLANK_MEDIUM_004("impact-plank-medium-004.wav"),
     /** Impact Plate Heavy 000 - A deep, resonant impact of heavy metal plate, perfect for critical errors, strong game feedback, or marking a significant, unchangeable action. */
-    IMPACT_PLATE_HEAVY_000("impact-plate-heavy-000.ogg"),
+    IMPACT_PLATE_HEAVY_000("impact-plate-heavy-000.wav"),
     /** Impact Plate Heavy 001 - This sound features a weighty, metallic plate crash, best suited for indicating major failures, game over screens, or significant, irreversible user actions. */
-    IMPACT_PLATE_HEAVY_001("impact-plate-heavy-001.ogg"),
+    IMPACT_PLATE_HEAVY_001("impact-plate-heavy-001.wav"),
     /** Impact Plate Heavy 002 - A prolonged, heavy metallic clang, ideal for emphasizing a critical UI event, a powerful blow in a game, or a substantial system alert. */
-    IMPACT_PLATE_HEAVY_002("impact-plate-heavy-002.ogg"),
+    IMPACT_PLATE_HEAVY_002("impact-plate-heavy-002.wav"),
     /** Impact Plate Heavy 003 - This sound delivers a sharp, heavy metal plate impact, perfect for marking a crucial, impactful decision or a strong enemy hit in a game. */
-    IMPACT_PLATE_HEAVY_003("impact-plate-heavy-003.ogg"),
+    IMPACT_PLATE_HEAVY_003("impact-plate-heavy-003.wav"),
     /** Impact Plate Heavy 004 - A very weighty and resonant metal plate thud, excellent for signifying major game achievements, structural failures, or significant data changes. */
-    IMPACT_PLATE_HEAVY_004("impact-plate-heavy-004.ogg"),
+    IMPACT_PLATE_HEAVY_004("impact-plate-heavy-004.wav"),
     /** Impact Plate Light 000 - A delicate, light metallic plate tap, suitable for subtle confirmations, minor selections, or gentle UI interactions where a faint metallic shimmer is desired. */
-    IMPACT_PLATE_LIGHT_000("impact-plate-light-000.ogg"),
+    IMPACT_PLATE_LIGHT_000("impact-plate-light-000.wav"),
     /** Impact Plate Light 001 - This sound is a crisp, light metal plate ring, useful for confirming successful minor actions or drawing attention to a new, non-critical notification. */
-    IMPACT_PLATE_LIGHT_001("impact-plate-light-001.ogg"),
+    IMPACT_PLATE_LIGHT_001("impact-plate-light-001.wav"),
     /** Impact Plate Light 002 - A brief, light metallic plate clink, perfect for small UI interactions like toggling a setting, expanding a menu, or a quick, positive affirmation. */
-    IMPACT_PLATE_LIGHT_002("impact-plate-light-002.ogg"),
+    IMPACT_PLATE_LIGHT_002("impact-plate-light-002.wav"),
     /** Impact Plate Light 003 - This sound offers a clean, light metallic plate strike, excellent for indicating a successful, quick action or a new message notification with a bright, clear tone. */
-    IMPACT_PLATE_LIGHT_003("impact-plate-light-003.ogg"),
+    IMPACT_PLATE_LIGHT_003("impact-plate-light-003.wav"),
     /** Impact Plate Light 004 - A very short, airy metallic plate tap, suitable for highly subtle UI feedback, like a silent mode notification or a background interaction confirmation. */
-    IMPACT_PLATE_LIGHT_004("impact-plate-light-004.ogg"),
+    IMPACT_PLATE_LIGHT_004("impact-plate-light-004.wav"),
     /** Impact Plate Medium 000 - A distinct, medium metallic plate impact, ideal for general confirmations, prominent button presses, or a satisfying item drop in a game. */
-    IMPACT_PLATE_MEDIUM_000("impact-plate-medium-000.ogg"),
+    IMPACT_PLATE_MEDIUM_000("impact-plate-medium-000.wav"),
     /** Impact Plate Medium 001 - This sound provides a clear, medium metallic plate clang, useful for marking a successful transaction, a task completion, or an important game event. */
-    IMPACT_PLATE_MEDIUM_001("impact-plate-medium-001.ogg"),
+    IMPACT_PLATE_MEDIUM_001("impact-plate-medium-001.wav"),
     /** Impact Plate Medium 002 - A brief, solid medium metal plate impact, perfect for quick confirmations, opening modals, or selecting options with a tangible feel. */
-    IMPACT_PLATE_MEDIUM_002("impact-plate-medium-002.ogg"),
+    IMPACT_PLATE_MEDIUM_002("impact-plate-medium-002.wav"),
     /** Impact Plate Medium 003 - This sound features a resonant, medium metallic plate thud, well-suited for confirming critical selections, submitting forms, or indicating a successful level transition. */
-    IMPACT_PLATE_MEDIUM_003("impact-plate-medium-003.ogg"),
+    IMPACT_PLATE_MEDIUM_003("impact-plate-medium-003.wav"),
     /** Impact Plate Medium 004 - A sharp, impactful medium metal plate strike, ideal for drawing attention to an important notification, a confirmed action, or a distinct game hit. */
-    IMPACT_PLATE_MEDIUM_004("impact-plate-medium-004.ogg"),
+    IMPACT_PLATE_MEDIUM_004("impact-plate-medium-004.wav"),
     /** Impact Punch Heavy 000 - A deep, powerful thud indicating a heavy punch, excellent for game feedback like strong hits, impactful UI errors, or substantial damage dealt. */
-    IMPACT_PUNCH_HEAVY_000("impact-punch-heavy-000.ogg"),
+    IMPACT_PUNCH_HEAVY_000("impact-punch-heavy-000.wav"),
     /** Impact Punch Heavy 001 - This sound is a substantial, blunt heavy punch, well-suited for confirming critical failures, strong rejections in a UI, or a solid, damaging blow in a game. */
-    IMPACT_PUNCH_HEAVY_001("impact-punch-heavy-001.ogg"),
+    IMPACT_PUNCH_HEAVY_001("impact-punch-heavy-001.wav"),
     /** Impact Punch Heavy 002 - A short, brutal heavy punch sound, perfect for immediate feedback on game hits, critical UI warnings, or emphasizing a decisive, strong interaction. */
-    IMPACT_PUNCH_HEAVY_002("impact-punch-heavy-002.ogg"),
+    IMPACT_PUNCH_HEAVY_002("impact-punch-heavy-002.wav"),
     /** Impact Punch Heavy 003 - This sound delivers a powerful, slightly resonant heavy punch, ideal for confirming a significant hit, a major action completion, or a system-level warning. */
-    IMPACT_PUNCH_HEAVY_003("impact-punch-heavy-003.ogg"),
+    IMPACT_PUNCH_HEAVY_003("impact-punch-heavy-003.wav"),
     /** Impact Punch Heavy 004 - A very strong, weighty heavy punch, excellent for impactful game attacks, critical UI errors, or emphasizing a major negative feedback. */
-    IMPACT_PUNCH_HEAVY_004("impact-punch-heavy-004.ogg"),
+    IMPACT_PUNCH_HEAVY_004("impact-punch-heavy-004.wav"),
     /** Impact Punch Medium 000 - A crisp, medium punch impact, suitable for general game hits, button presses that feel solid, or successful action feedback. */
-    IMPACT_PUNCH_MEDIUM_000("impact-punch-medium-000.ogg"),
+    IMPACT_PUNCH_MEDIUM_000("impact-punch-medium-000.wav"),
     /** Impact Punch Medium 001 - This sound provides a quick, solid medium punch, perfect for rapid-fire game hits, confirming quick interactions, or short, decisive UI feedback. */
-    IMPACT_PUNCH_MEDIUM_001("impact-punch-medium-001.ogg"),
+    IMPACT_PUNCH_MEDIUM_001("impact-punch-medium-001.wav"),
     /** Impact Punch Medium 002 - A distinct, medium punch sound, useful for confirming a successful game attack, a satisfying form submission, or a robust button press. */
-    IMPACT_PUNCH_MEDIUM_002("impact-punch-medium-002.ogg"),
+    IMPACT_PUNCH_MEDIUM_002("impact-punch-medium-002.wav"),
     /** Impact Punch Medium 003 - This sound delivers a focused, medium punch impact, ideal for precise game hits, confirmation of selections, or general action feedback. */
-    IMPACT_PUNCH_MEDIUM_003("impact-punch-medium-003.ogg"),
+    IMPACT_PUNCH_MEDIUM_003("impact-punch-medium-003.wav"),
     /** Impact Punch Medium 004 - A clean, medium punch sound, excellent for general game combat feedback, confirming a successful interaction, or a clear button press. */
-    IMPACT_PUNCH_MEDIUM_004("impact-punch-medium-004.ogg"),
+    IMPACT_PUNCH_MEDIUM_004("impact-punch-medium-004.wav"),
     /** Impact Soft Heavy 000 - A deep, muffled heavy impact, suitable for UI elements that require a weighty but not jarring feel, like a modal closing or an item settling into place. */
-    IMPACT_SOFT_HEAVY_000("impact-soft-heavy-000.ogg"),
+    IMPACT_SOFT_HEAVY_000("impact-soft-heavy-000.wav"),
     /** Impact Soft Heavy 001 - This sound features a sustained, soft heavy thud, well-suited for indicating a significant background process completion or a heavy object softly dropping. */
-    IMPACT_SOFT_HEAVY_001("impact-soft-heavy-001.ogg"),
+    IMPACT_SOFT_HEAVY_001("impact-soft-heavy-001.wav"),
     /** Impact Soft Heavy 002 - A resonant, soft heavy impact, perfect for marking a successful, but non-intrusive action, or a heavy item softly appearing in an inventory. */
-    IMPACT_SOFT_HEAVY_002("impact-soft-heavy-002.ogg"),
+    IMPACT_SOFT_HEAVY_002("impact-soft-heavy-002.wav"),
     /** Impact Soft Heavy 003 - This sound provides a warm, soft heavy thud, ideal for providing feedback for a successful, yet understated interaction or a large panel closing. */
-    IMPACT_SOFT_HEAVY_003("impact-soft-heavy-003.ogg"),
+    IMPACT_SOFT_HEAVY_003("impact-soft-heavy-003.wav"),
     /** Impact Soft Heavy 004 - A very deep, slightly muffled heavy impact, excellent for significant but muted UI events, like saving large data or a section completely loading. */
-    IMPACT_SOFT_HEAVY_004("impact-soft-heavy-004.ogg"),
+    IMPACT_SOFT_HEAVY_004("impact-soft-heavy-004.wav"),
     /** Impact Soft Medium 000 - A brief, soft medium thud, suitable for subtle UI confirmations, light object interaction, or a gentle transition feedback. */
-    IMPACT_SOFT_MEDIUM_000("impact-soft-medium-000.ogg"),
+    IMPACT_SOFT_MEDIUM_000("impact-soft-medium-000.wav"),
     /** Impact Soft Medium 001 - This sound is a gentle, medium soft tap, useful for discrete UI actions like checkboxes, soft button presses, or a subtle feedback for a valid input. */
-    IMPACT_SOFT_MEDIUM_001("impact-soft-medium-001.ogg"),
+    IMPACT_SOFT_MEDIUM_001("impact-soft-medium-001.wav"),
     /** Impact Soft Medium 002 - A quick, muted medium soft thud, perfect for unobtrusive confirmations, silent mode interactions, or a soft item placement in a game. */
-    IMPACT_SOFT_MEDIUM_002("impact-soft-medium-002.ogg"),
+    IMPACT_SOFT_MEDIUM_002("impact-soft-medium-002.wav"),
     /** Impact Soft Medium 003 - This sound offers a clean, soft medium impact, ideal for smooth UI animations, subtle confirmations, or a gentle 'snap' when arranging elements. */
-    IMPACT_SOFT_MEDIUM_003("impact-soft-medium-003.ogg"),
+    IMPACT_SOFT_MEDIUM_003("impact-soft-medium-003.wav"),
     /** Impact Soft Medium 004 - A soft, medium-impact sound, suitable for subtle feedback like a successful background action or a gentle toggle. */
-    IMPACT_SOFT_MEDIUM_004("impact-soft-medium-004.ogg"),
+    IMPACT_SOFT_MEDIUM_004("impact-soft-medium-004.wav"),
     /** Impact Tin Medium 000 - A distinct, medium-impact tin sound, perfect for UI elements that mimic metallic objects, like dropping an item or a quirky button press. */
-    IMPACT_TIN_MEDIUM_000("impact-tin-medium-000.ogg"),
+    IMPACT_TIN_MEDIUM_000("impact-tin-medium-000.wav"),
     /** Impact Tin Medium 001 - A clear, medium-impact tin sound, useful for UI interactions that require a light, metallic confirmation, such as a successful item placement. */
-    IMPACT_TIN_MEDIUM_001("impact-tin-medium-001.ogg"),
+    IMPACT_TIN_MEDIUM_001("impact-tin-medium-001.wav"),
     /** Impact Tin Medium 002 - A sharp, medium-impact tin sound, ideal for interactive elements like a pop-up appearing or an item being collected in a game UI. */
-    IMPACT_TIN_MEDIUM_002("impact-tin-medium-002.ogg"),
+    IMPACT_TIN_MEDIUM_002("impact-tin-medium-002.wav"),
     /** Impact Tin Medium 003 - A medium-impact tin sound with a slightly resonant quality, suitable for indicating selection or a completed task in a playful interface. */
-    IMPACT_TIN_MEDIUM_003("impact-tin-medium-003.ogg"),
+    IMPACT_TIN_MEDIUM_003("impact-tin-medium-003.wav"),
     /** Impact Tin Medium 004 - A punchy, medium-impact tin sound, effective for user actions requiring clear, tangible feedback, such as a robust button click or an achievement unlock. */
-    IMPACT_TIN_MEDIUM_004("impact-tin-medium-004.ogg"),
+    IMPACT_TIN_MEDIUM_004("impact-tin-medium-004.wav"),
     /** Impact Wood Heavy 000 - A deep, heavy wood impact sound, conveying solidity and completion, suitable for a significant action like a form submission or a major state change. */
-    IMPACT_WOOD_HEAVY_000("impact-wood-heavy-000.ogg"),
+    IMPACT_WOOD_HEAVY_000("impact-wood-heavy-000.wav"),
     /** Impact Wood Heavy 001 - A resonant, heavy wood impact, perfect for denoting a strong, deliberate action, such as saving critical data or closing a major modal. */
-    IMPACT_WOOD_HEAVY_001("impact-wood-heavy-001.ogg"),
+    IMPACT_WOOD_HEAVY_001("impact-wood-heavy-001.wav"),
     /** Impact Wood Heavy 002 - A rich, heavy wood impact sound, conveying a sense of finality and importance, ideal for actions like submitting an order or confirming a deletion. */
-    IMPACT_WOOD_HEAVY_002("impact-wood-heavy-002.ogg"),
+    IMPACT_WOOD_HEAVY_002("impact-wood-heavy-002.wav"),
     /** Impact Wood Heavy 003 - A firm, heavy wood impact, useful for affirming significant user choices or successful loading of major content. */
-    IMPACT_WOOD_HEAVY_003("impact-wood-heavy-003.ogg"),
+    IMPACT_WOOD_HEAVY_003("impact-wood-heavy-003.wav"),
     /** Impact Wood Heavy 004 - A powerful, heavy wood impact sound, suitable for marking momentous events in an application, like completing a major level or critical save. */
-    IMPACT_WOOD_HEAVY_004("impact-wood-heavy-004.ogg"),
+    IMPACT_WOOD_HEAVY_004("impact-wood-heavy-004.wav"),
     /** Impact Wood Light 000 - A gentle, light wood impact sound, perfect for subtle interactions like a minor selection or a small UI element appearing. */
-    IMPACT_WOOD_LIGHT_000("impact-wood-light-000.ogg"),
+    IMPACT_WOOD_LIGHT_000("impact-wood-light-000.wav"),
     /** Impact Wood Light 001 - A delicate, light wood impact sound, suitable for understated feedback such as a checkbox toggle or a menu item hover. */
-    IMPACT_WOOD_LIGHT_001("impact-wood-light-001.ogg"),
+    IMPACT_WOOD_LIGHT_001("impact-wood-light-001.wav"),
     /** Impact Wood Light 002 - A quick, light wood impact sound, useful for rapid feedback on minor UI elements or a fast-paced game action. */
-    IMPACT_WOOD_LIGHT_002("impact-wood-light-002.ogg"),
+    IMPACT_WOOD_LIGHT_002("impact-wood-light-002.wav"),
     /** Impact Wood Light 003 - A crisp, light wood impact sound, ideal for confirming a brief interaction, such as clicking a tab or an ephemeral notification. */
-    IMPACT_WOOD_LIGHT_003("impact-wood-light-003.ogg"),
+    IMPACT_WOOD_LIGHT_003("impact-wood-light-003.wav"),
     /** Impact Wood Light 004 - A clean, light wood impact sound, designed for responsive and clear feedback on non-critical actions like form field focus or slider adjustments. */
-    IMPACT_WOOD_LIGHT_004("impact-wood-light-004.ogg"),
+    IMPACT_WOOD_LIGHT_004("impact-wood-light-004.wav"),
     /** Impact Wood Medium 000 - A distinct, medium wood impact sound, conveying moderate feedback for actions like a successful button press or an item added to a cart. */
-    IMPACT_WOOD_MEDIUM_000("impact-wood-medium-000.ogg"),
+    IMPACT_WOOD_MEDIUM_000("impact-wood-medium-000.wav"),
     /** Impact Wood Medium 001 - A balanced, medium wood impact sound, suitable for confirming standard UI interactions, such as opening a dropdown or selecting an option. */
-    IMPACT_WOOD_MEDIUM_001("impact-wood-medium-001.ogg"),
+    IMPACT_WOOD_MEDIUM_001("impact-wood-medium-001.wav"),
     /** Impact Wood Medium 002 - A clear, medium wood impact sound, ideal for giving substantial yet not overpowering feedback for a task completion or a system message. */
-    IMPACT_WOOD_MEDIUM_002("impact-wood-medium-002.ogg"),
+    IMPACT_WOOD_MEDIUM_002("impact-wood-medium-002.wav"),
     /** Impact Wood Medium 003 - A warm, medium wood impact sound, perfect for providing satisfying feedback on actions like saving preferences or completing a chapter. */
-    IMPACT_WOOD_MEDIUM_003("impact-wood-medium-003.ogg"),
+    IMPACT_WOOD_MEDIUM_003("impact-wood-medium-003.wav"),
     /** Impact Wood Medium 004 - A sturdy, medium wood impact sound, suitable for reinforcing user actions with a sense of stability, such as confirming a crucial setting change. */
-    IMPACT_WOOD_MEDIUM_004("impact-wood-medium-004.ogg"),
+    IMPACT_WOOD_MEDIUM_004("impact-wood-medium-004.wav"),
     /** Jingles Hit 00 - A short, bright jingle hit, perfect for signaling a quick success, a positive action confirmation, or a small reward. */
-    JINGLES_HIT_00("jingles-hit-00.ogg"),
+    JINGLES_HIT_00("jingles-hit-00.wav"),
     /** Jingles Hit 01 - A cheerful jingle hit with a slightly longer decay, suitable for more prominent positive feedback like leveling up or completing a significant achievement. */
-    JINGLES_HIT_01("jingles-hit-01.ogg"),
+    JINGLES_HIT_01("jingles-hit-01.wav"),
     /** Jingles Hit 02 - A distinct jingle hit, conveying a clear, positive acknowledgment, useful for confirming an important selection or a successful data update. */
-    JINGLES_HIT_02("jingles-hit-02.ogg"),
+    JINGLES_HIT_02("jingles-hit-02.wav"),
     /** Jingles Hit 03 - A melodic jingle hit that suggests a completed action or a discovery, ideal for progression in games or successful interactive elements. */
-    JINGLES_HIT_03("jingles-hit-03.ogg"),
+    JINGLES_HIT_03("jingles-hit-03.wav"),
     /** Jingles Hit 04 - A crisp jingle hit with a playful character, perfect for marking a correct answer, a collected item, or a lighthearted confirmation. */
-    JINGLES_HIT_04("jingles-hit-04.ogg"),
+    JINGLES_HIT_04("jingles-hit-04.wav"),
     /** Jingles Hit 05 - A sparkling jingle hit that signifies a successful event or gaining something valuable, often used in game UIs for rewards. */
-    JINGLES_HIT_05("jingles-hit-05.ogg"),
+    JINGLES_HIT_05("jingles-hit-05.wav"),
     /** Jingles Hit 06 - A short and sweet jingle hit, providing immediate, positive affirmation for minor interactions like turning a page or navigating a small menu. */
-    JINGLES_HIT_06("jingles-hit-06.ogg"),
+    JINGLES_HIT_06("jingles-hit-06.wav"),
     /** Jingles Hit 07 - A quick, bright jingle hit, ideal for rapid feedback on actions such as a fast menu selection or a burst of activity in a casual game. */
-    JINGLES_HIT_07("jingles-hit-07.ogg"),
+    JINGLES_HIT_07("jingles-hit-07.wav"),
     /** Jingles Hit 08 - A concise and positive jingle hit, perfect for confirming a choice or a simple step completion in an engaging UI. */
-    JINGLES_HIT_08("jingles-hit-08.ogg"),
+    JINGLES_HIT_08("jingles-hit-08.wav"),
     /** Jingles Hit 09 - A vibrant jingle hit that suggests a larger success or unlocking new content, suitable for significant milestones in an app or game. */
-    JINGLES_HIT_09("jingles-hit-09.ogg"),
+    JINGLES_HIT_09("jingles-hit-09.wav"),
     /** Jingles Hit 10 - A celebratory jingle hit, emphasizing a major accomplishment or the completion of a challenging level in a game. */
-    JINGLES_HIT_10("jingles-hit-10.ogg"),
+    JINGLES_HIT_10("jingles-hit-10.wav"),
     /** Jingles Hit 11 - An extended and elaborate jingle hit, signaling a grand success, a significant unlock, or the conclusion of a major game segment. */
-    JINGLES_HIT_11("jingles-hit-11.ogg"),
+    JINGLES_HIT_11("jingles-hit-11.wav"),
     /** Jingles Hit 12 - A very short, crisp jingle hit, designed for minimal, rapid positive feedback like a quick selection or a tiny item collected. */
-    JINGLES_HIT_12("jingles-hit-12.ogg"),
+    JINGLES_HIT_12("jingles-hit-12.wav"),
     /** Jingles Hit 13 - A light and airy jingle hit, perfect for subtle positive confirmations such as a successful drag-and-drop or a quick, correct input. */
-    JINGLES_HIT_13("jingles-hit-13.ogg"),
+    JINGLES_HIT_13("jingles-hit-13.wav"),
     /** Jingles Hit 14 - A clear and bright jingle hit, providing straightforward positive feedback for actions like completing a small task or revealing new information. */
-    JINGLES_HIT_14("jingles-hit-14.ogg"),
+    JINGLES_HIT_14("jingles-hit-14.wav"),
     /** Jingles Hit 15 - A long, evolving jingle hit, ideal for marking a significant positive transition, a grand reveal, or a major game victory. */
-    JINGLES_HIT_15("jingles-hit-15.ogg"),
+    JINGLES_HIT_15("jingles-hit-15.wav"),
     /** Jingles Hit 16 - A percussive jingle hit, offering a distinct and upbeat confirmation for user actions in a playful or dynamic interface. */
-    JINGLES_HIT_16("jingles-hit-16.ogg"),
+    JINGLES_HIT_16("jingles-hit-16.wav"),
     /** Jingles Nes 00 - A retro, Nintendo-style jingle, evoking nostalgia and signaling a major achievement or start of a new section in a game or app. */
-    JINGLES_NES_00("jingles-nes-00.ogg"),
+    JINGLES_NES_00("jingles-nes-00.wav"),
     /** Jingles Nes 01 - A classic 8-bit style jingle, indicating a successful minor action or a correct choice in a retro-themed UI. */
-    JINGLES_NES_01("jingles-nes-01.ogg"),
+    JINGLES_NES_01("jingles-nes-01.wav"),
     /** Jingles Nes 02 - A short, iconic 8-bit jingle, perfect for quick, positive feedback like collecting a coin or finishing a short task in a retro game. */
-    JINGLES_NES_02("jingles-nes-02.ogg"),
+    JINGLES_NES_02("jingles-nes-02.wav"),
     /** Jingles Nes 03 - A more complex 8-bit jingle, suitable for confirming a moderate achievement or navigating to a new, important game screen. */
-    JINGLES_NES_03("jingles-nes-03.ogg"),
+    JINGLES_NES_03("jingles-nes-03.wav"),
     /** Jingles Nes 04 - A bright, distinct 8-bit jingle, signaling a clear positive event, like discovering a hidden item or unlocking a feature in a retro-styled app. */
-    JINGLES_NES_04("jingles-nes-04.ogg"),
+    JINGLES_NES_04("jingles-nes-04.wav"),
     /** Jingles Nes 05 - A longer, more elaborate 8-bit jingle, ideal for celebrating a significant game milestone or a successful level completion. */
-    JINGLES_NES_05("jingles-nes-05.ogg"),
+    JINGLES_NES_05("jingles-nes-05.wav"),
     /** Jingles Nes 06 - A celebratory 8-bit jingle, perfect for indicating a major victory, a high score, or a triumphant moment in a retro-inspired game. */
-    JINGLES_NES_06("jingles-nes-06.ogg"),
+    JINGLES_NES_06("jingles-nes-06.wav"),
     /** Jingles Nes 07 - A classic 8-bit jingle, evoking a sense of discovery or a new possibility, suitable for revealing new content or entering a new area. */
-    JINGLES_NES_07("jingles-nes-07.ogg"),
+    JINGLES_NES_07("jingles-nes-07.wav"),
     /** Jingles Nes 08 - A short, energetic 8-bit jingle, designed for quick, positive acknowledgments like selecting an option or a fast power-up pickup. */
-    JINGLES_NES_08("jingles-nes-08.ogg"),
+    JINGLES_NES_08("jingles-nes-08.wav"),
     /** Jingles Nes 09 - A concise 8-bit jingle with a clear positive tone, ideal for confirming a purchase or a successful transaction in a retro-themed store UI. */
-    JINGLES_NES_09("jingles-nes-09.ogg"),
+    JINGLES_NES_09("jingles-nes-09.wav"),
     /** Jingles Nes 10 - A very short, punchy 8-bit jingle, useful for rapid feedback on small, successful interactions like collecting a tiny item or a brief, correct input. */
-    JINGLES_NES_10("jingles-nes-10.ogg"),
+    JINGLES_NES_10("jingles-nes-10.wav"),
     /** Jingles Nes 11 - A short, retro 8-bit jingle with a clear, ascending melody, ideal for a successful action or quest completion in a pixel-art game or app. */
-    JINGLES_NES_11("jingles-nes-11.ogg"),
+    JINGLES_NES_11("jingles-nes-11.wav"),
     /** Jingles Nes 12 - A distinct, classic 8-bit jingle featuring a simple, rising melody, perfect for indicating a successful item pickup or positive confirmation in an old-school interface. */
-    JINGLES_NES_12("jingles-nes-12.ogg"),
+    JINGLES_NES_12("jingles-nes-12.wav"),
     /** Jingles Nes 13 - A longer, upbeat 8-bit jingle with a catchy, triumphant melody, suitable for signaling a major achievement, level completion, or a significant positive event. */
-    JINGLES_NES_13("jingles-nes-13.ogg"),
+    JINGLES_NES_13("jingles-nes-13.wav"),
     /** Jingles Nes 14 - A very short, crisp 8-bit jingle with a quick, bright tone, excellent for subtle positive feedback like collecting a small item or a quick correct input. */
-    JINGLES_NES_14("jingles-nes-14.ogg"),
+    JINGLES_NES_14("jingles-nes-14.wav"),
     /** Jingles Nes 15 - A brief, cheerful 8-bit jingle with a simple, happy tune, perfect for a minor achievement, task completion, or receiving a small reward. */
-    JINGLES_NES_15("jingles-nes-15.ogg"),
+    JINGLES_NES_15("jingles-nes-15.wav"),
     /** Jingles Nes 16 - A moderate-length 8-bit jingle with a clear, satisfying resolution, useful for confirming a successful save, a medium-tier reward, or navigating important menus. */
-    JINGLES_NES_16("jingles-nes-16.ogg"),
+    JINGLES_NES_16("jingles-nes-16.wav"),
     /** Jingles Pizzi 00 - A short, light pizzicato jingle with a playful, bouncy feel, suitable for minor positive feedback such as collecting a small bonus or a quick correct input. */
-    JINGLES_PIZZI_00("jingles-pizzi-00.ogg"),
+    JINGLES_PIZZI_00("jingles-pizzi-00.wav"),
     /** Jingles Pizzi 01 - A pleasant, slightly longer pizzicato jingle with a gentle, flowing melody, ideal for a positive confirmation, a small achievement, or a successful data submission. */
-    JINGLES_PIZZI_01("jingles-pizzi-01.ogg"),
+    JINGLES_PIZZI_01("jingles-pizzi-01.wav"),
     /** Jingles Pizzi 02 - An expressive pizzicato jingle with a distinct, moderately paced melody, great for signaling a successful action, a level up, or a positive alert in an app. */
-    JINGLES_PIZZI_02("jingles-pizzi-02.ogg"),
+    JINGLES_PIZZI_02("jingles-pizzi-02.wav"),
     /** Jingles Pizzi 03 - A more extended and melodic pizzicato jingle with a clear sense of resolution, perfect for a significant achievement, quest completion, or a substantial reward. */
-    JINGLES_PIZZI_03("jingles-pizzi-03.ogg"),
+    JINGLES_PIZZI_03("jingles-pizzi-03.wav"),
     /** Jingles Pizzi 04 - A very short and quick pizzicato jingle, delivering a bright, crisp affirmation, best for rapid feedback like button clicks or a brief correct entry. */
-    JINGLES_PIZZI_04("jingles-pizzi-04.ogg"),
+    JINGLES_PIZZI_04("jingles-pizzi-04.wav"),
     /** Jingles Pizzi 05 - A concise and cheerful pizzicato jingle, offering positive feedback for simple interactions, such as enabling a toggle or making a successful menu selection. */
-    JINGLES_PIZZI_05("jingles-pizzi-05.ogg"),
+    JINGLES_PIZZI_05("jingles-pizzi-05.wav"),
     /** Jingles Pizzi 06 - A moderate-length pizzicato jingle with a clear, happy melody, suitable for indicating successful completion of a task or a minor step in a multi-stage process. */
-    JINGLES_PIZZI_06("jingles-pizzi-06.ogg"),
+    JINGLES_PIZZI_06("jingles-pizzi-06.wav"),
     /** Jingles Pizzi 07 - A longer, more elaborate pizzicato jingle with a celebratory and conclusive feel, excellent for major accomplishments, game level completions, or successful onboarding. */
-    JINGLES_PIZZI_07("jingles-pizzi-07.ogg"),
+    JINGLES_PIZZI_07("jingles-pizzi-07.wav"),
     /** Jingles Pizzi 08 - A quick, ascending pizzicato jingle, providing a light and positive cue for actions like adding an item to a cart or a successful short interaction. */
-    JINGLES_PIZZI_08("jingles-pizzi-08.ogg"),
+    JINGLES_PIZZI_08("jingles-pizzi-08.wav"),
     /** Jingles Pizzi 09 - A short and distinct pizzicato jingle with a simple, pleasant progression, ideal for confirming a selection or a successful minor action in a clean interface. */
-    JINGLES_PIZZI_09("jingles-pizzi-09.ogg"),
+    JINGLES_PIZZI_09("jingles-pizzi-09.wav"),
     /** Jingles Pizzi 10 - A melodic pizzicato jingle with a warm and inviting feel, great for indicating a new message, a successful login, or a gentle positive notification. */
-    JINGLES_PIZZI_10("jingles-pizzi-10.ogg"),
+    JINGLES_PIZZI_10("jingles-pizzi-10.wav"),
     /** Jingles Pizzi 11 - A bright and cheerful pizzicato jingle with a clear, moderate tempo, perfect for successful form submissions, completed downloads, or positive system alerts. */
-    JINGLES_PIZZI_11("jingles-pizzi-11.ogg"),
+    JINGLES_PIZZI_11("jingles-pizzi-11.wav"),
     /** Jingles Pizzi 12 - A more extended pizzicato jingle with a rich, harmonious quality, suitable for significant positive events like profile updates, major achievements, or successful purchases. */
-    JINGLES_PIZZI_12("jingles-pizzi-12.ogg"),
+    JINGLES_PIZZI_12("jingles-pizzi-12.wav"),
     /** Jingles Pizzi 13 - A flowing and slightly longer pizzicato jingle with a reassuring tone, ideal for confirming important operations, successful saves, or data synchronization. */
-    JINGLES_PIZZI_13("jingles-pizzi-13.ogg"),
+    JINGLES_PIZZI_13("jingles-pizzi-13.wav"),
     /** Jingles Pizzi 14 - A vibrant pizzicato jingle with a dynamic, ascending melody, great for indicating a successful progression, unlocking new content, or a positive interaction. */
-    JINGLES_PIZZI_14("jingles-pizzi-14.ogg"),
+    JINGLES_PIZZI_14("jingles-pizzi-14.wav"),
     /** Jingles Pizzi 15 - A pleasant and moderate-length pizzicato jingle with a gentle, confirming sound, useful for general positive feedback or minor task completions. */
-    JINGLES_PIZZI_15("jingles-pizzi-15.ogg"),
+    JINGLES_PIZZI_15("jingles-pizzi-15.wav"),
     /** Jingles Pizzi 16 - A short, light, and airy pizzicato jingle with a quick, positive punctuation, ideal for brief successful inputs or subtle confirmations. */
-    JINGLES_PIZZI_16("jingles-pizzi-16.ogg"),
+    JINGLES_PIZZI_16("jingles-pizzi-16.wav"),
     /** Jingles Sax 00 - A very short, punchy saxophone jingle, providing a quick and upbeat positive confirmation for a fast interaction or alert. */
-    JINGLES_SAX_00("jingles-sax-00.ogg"),
+    JINGLES_SAX_00("jingles-sax-00.wav"),
     /** Jingles Sax 01 - A smooth saxophone jingle with a brief, mellow melody, perfect for a gentle positive notification or a successful, calm action. */
-    JINGLES_SAX_01("jingles-sax-01.ogg"),
+    JINGLES_SAX_01("jingles-sax-01.wav"),
     /** Jingles Sax 02 - A melodic saxophone jingle with a clear, positive progression, suitable for successful task completion, a level up, or a celebratory moment. */
-    JINGLES_SAX_02("jingles-sax-02.ogg"),
+    JINGLES_SAX_02("jingles-sax-02.wav"),
     /** Jingles Sax 03 - A more extended and elaborate saxophone jingle, conveying a sense of triumph and accomplishment, ideal for major achievements or game victories. */
-    JINGLES_SAX_03("jingles-sax-03.ogg"),
+    JINGLES_SAX_03("jingles-sax-03.wav"),
     /** Jingles Sax 04 - A short, bright saxophone jingle that delivers a quick, cheerful positive feedback for minor successful actions or selections. */
-    JINGLES_SAX_04("jingles-sax-04.ogg"),
+    JINGLES_SAX_04("jingles-sax-04.wav"),
     /** Jingles Sax 05 - A concise saxophone jingle with a smooth, affirming tone, useful for confirming simple actions like toggling a setting or a successful input. */
-    JINGLES_SAX_05("jingles-sax-05.ogg"),
+    JINGLES_SAX_05("jingles-sax-05.wav"),
     /** Jingles Sax 06 - A moderate saxophone jingle with a clear, pleasant melody, perfect for acknowledging successful data updates or progressing to the next stage in an application. */
-    JINGLES_SAX_06("jingles-sax-06.ogg"),
+    JINGLES_SAX_06("jingles-sax-06.wav"),
     /** Jingles Sax 07 - A lengthy and rich saxophone jingle with a grand, celebratory feel, designed for major milestones, app launches, or significant accomplishments. */
-    JINGLES_SAX_07("jingles-sax-07.ogg"),
+    JINGLES_SAX_07("jingles-sax-07.wav"),
     /** Jingles Sax 08 - A very short and quick saxophone jingle, providing an immediate, bright positive confirmation for rapid interactions like button presses or correct answers. */
-    JINGLES_SAX_08("jingles-sax-08.ogg"),
+    JINGLES_SAX_08("jingles-sax-08.wav"),
     /** Jingles Sax 09 - A brief and distinct saxophone jingle with a clear, upward inflection, ideal for a quick success cue or a positive micro-interaction. */
-    JINGLES_SAX_09("jingles-sax-09.ogg"),
+    JINGLES_SAX_09("jingles-sax-09.wav"),
     /** Jingles Sax 10 - A moderate-length saxophone jingle with a smooth, encouraging melody, suitable for successful login, form submission, or a positive progress update. */
-    JINGLES_SAX_10("jingles-sax-10.ogg"),
+    JINGLES_SAX_10("jingles-sax-10.wav"),
     /** Jingles Sax 11 - A smooth and slightly extended saxophone jingle with a reassuring, positive tone, great for confirming important settings changes or successful transactions. */
-    JINGLES_SAX_11("jingles-sax-11.ogg"),
+    JINGLES_SAX_11("jingles-sax-11.wav"),
     /** Jingles Sax 12 - A melodic saxophone jingle with a clear, satisfying resolution, ideal for completion of a major step, successful onboarding, or a substantial positive event. */
-    JINGLES_SAX_12("jingles-sax-12.ogg"),
+    JINGLES_SAX_12("jingles-sax-12.wav"),
     /** Jingles Sax 13 - A flowing saxophone jingle with a bright, inviting sound, perfect for a new message notification, a successful update, or opening a new section. */
-    JINGLES_SAX_13("jingles-sax-13.ogg"),
+    JINGLES_SAX_13("jingles-sax-13.wav"),
     /** Jingles Sax 14 - A pleasant and moderate saxophone jingle with a gentle, positive character, suitable for general success feedback or minor achievements. */
-    JINGLES_SAX_14("jingles-sax-14.ogg"),
+    JINGLES_SAX_14("jingles-sax-14.wav"),
     /** Jingles Sax 15 - A smooth, concise saxophone jingle with a clear, positive chime, excellent for confirming a selection, a successful toggle, or a correct input. */
-    JINGLES_SAX_15("jingles-sax-15.ogg"),
+    JINGLES_SAX_15("jingles-sax-15.wav"),
     /** Jingles Sax 16 - A very brief and light saxophone jingle, offering a quick, understated positive affirmation for fleeting interactions or minimal feedback. */
-    JINGLES_SAX_16("jingles-sax-16.ogg"),
+    JINGLES_SAX_16("jingles-sax-16.wav"),
     /** Jingles Steel 00 - A short, bright steelpan jingle with a clear, resonant tone, suitable for positive confirmations or successful, cheerful interactions. */
-    JINGLES_STEEL_00("jingles-steel-00.ogg"),
+    JINGLES_STEEL_00("jingles-steel-00.wav"),
     /** Jingles Steel 01 - A melodic steelpan jingle with a shimmering, uplifting quality, ideal for successful task completions, positive alerts, or small achievements. */
-    JINGLES_STEEL_01("jingles-steel-01.ogg"),
+    JINGLES_STEEL_01("jingles-steel-01.wav"),
     /** Jingles Steel 02 - An extended steelpan jingle with a rich, harmonious, and celebratory feel, perfect for significant achievements, level completions, or successful game outcomes. */
-    JINGLES_STEEL_02("jingles-steel-02.ogg"),
+    JINGLES_STEEL_02("jingles-steel-02.wav"),
     /** Jingles Steel 03 - A prolonged steelpan jingle with a vibrant, ringing melody, suitable for major positive events, successful purchases, or unlocking new features. */
-    JINGLES_STEEL_03("jingles-steel-03.ogg"),
+    JINGLES_STEEL_03("jingles-steel-03.wav"),
     /** Jingles Steel 04 - A clear, moderate-length steelpan jingle with a bright, positive chime, excellent for confirming successful data entries or minor progress updates. */
-    JINGLES_STEEL_04("jingles-steel-04.ogg"),
+    JINGLES_STEEL_04("jingles-steel-04.wav"),
     /** Jingles Steel 05 - A sparkling steelpan jingle with a quick, happy progression, ideal for collecting items, earning points, or a brief positive interaction. */
-    JINGLES_STEEL_05("jingles-steel-05.ogg"),
+    JINGLES_STEEL_05("jingles-steel-05.wav"),
     /** Jingles Steel 06 - An elongated steelpan jingle with a rich, resonant, and satisfying resolution, perfect for significant task completions or a successful final step. */
-    JINGLES_STEEL_06("jingles-steel-06.ogg"),
+    JINGLES_STEEL_06("jingles-steel-06.wav"),
     /** Jingles Steel 07 - A grand and extended steelpan jingle with a full, shimmering melody, designed for ultimate achievements, game victories, or successful onboarding flows. */
-    JINGLES_STEEL_07("jingles-steel-07.ogg"),
+    JINGLES_STEEL_07("jingles-steel-07.wav"),
     /** Jingles Steel 08 - A short and distinct steelpan jingle with a bright, quick sparkle, useful for subtle positive feedback like a successful toggle or a brief interaction. */
-    JINGLES_STEEL_08("jingles-steel-08.ogg"),
+    JINGLES_STEEL_08("jingles-steel-08.wav"),
     /** Jingles Steel 09 - A brief, ascending steelpan jingle, providing a light and cheerful cue for actions like adding to cart or a quick positive confirmation. */
-    JINGLES_STEEL_09("jingles-steel-09.ogg"),
+    JINGLES_STEEL_09("jingles-steel-09.wav"),
     /** Jingles Steel 10 - A bright, short steel jingle sound, ideal for indicating a successful action or small reward in a UI. */
-    JINGLES_STEEL_10("jingles-steel-10.ogg"),
+    JINGLES_STEEL_10("jingles-steel-10.wav"),
     /** Jingles Steel 11 - A light, melodic steel jingle perfect for confirming a minor success or a new item acquisition within an application or game. */
-    JINGLES_STEEL_11("jingles-steel-11.ogg"),
+    JINGLES_STEEL_11("jingles-steel-11.wav"),
     /** Jingles Steel 12 - A cheerful and slightly extended steel jingle, best suited for celebrating a more significant achievement or task completion in a user interface. */
-    JINGLES_STEEL_12("jingles-steel-12.ogg"),
+    JINGLES_STEEL_12("jingles-steel-12.wav"),
     /** Jingles Steel 13 - A sparkling steel jingle sound, excellent for conveying a positive outcome or the acquisition of a valuable item in a game or application. */
-    JINGLES_STEEL_13("jingles-steel-13.ogg"),
+    JINGLES_STEEL_13("jingles-steel-13.wav"),
     /** Jingles Steel 14 - A shimmering and slightly drawn-out steel jingle, ideal for signaling a significant positive event or a major success within a digital experience. */
-    JINGLES_STEEL_14("jingles-steel-14.ogg"),
+    JINGLES_STEEL_14("jingles-steel-14.wav"),
     /** Jingles Steel 15 - A crisp, short steel jingle sound, well-suited for immediate positive feedback like collecting an item or a quick success confirmation. */
-    JINGLES_STEEL_15("jingles-steel-15.ogg"),
+    JINGLES_STEEL_15("jingles-steel-15.wav"),
     /** Jingles Steel 16 - A clean, bright steel jingle that provides clear positive feedback, perfect for successful transactions or minor achievements. */
-    JINGLES_STEEL_16("jingles-steel-16.ogg"),
+    JINGLES_STEEL_16("jingles-steel-16.wav"),
     /** Kill Her - A direct, spoken 'kill her' command, ideal for verbal combat prompts or specific character interactions in a game. */
-    KILL_HER("kill-her.ogg"),
+    KILL_HER("kill-her.wav"),
     /** Kill Him - A clear, spoken 'kill him' voice prompt, best used for target elimination instructions or a specific game event. */
-    KILL_HIM("kill-him.ogg"),
+    KILL_HIM("kill-him.wav"),
     /** Kill It - A concise, spoken 'kill it' sound, suitable for general enemy elimination commands or confirming a destructive action in a game. */
-    KILL_IT("kill-it.ogg"),
+    KILL_IT("kill-it.wav"),
     /** Knife Slice - A sharp, quick slicing sound, perfect for melee attacks, swift UI transitions, or an impactful swipe gesture in a game or app. */
-    KNIFE_SLICE("knife-slice.ogg"),
+    KNIFE_SLICE("knife-slice.wav"),
     /** Knife Slice 2 - A distinct, sharp knife slicing sound, ideal for precise cutting actions, game combat effects, or impactful UI reveals. */
-    KNIFE_SLICE_2("knife-slice-2.ogg"),
+    KNIFE_SLICE_2("knife-slice-2.wav"),
     /** Laser 1 - A classic, distinct laser shot sound, excellent for futuristic weapon firing in games or energy-based UI interactions. */
-    LASER_1("laser-1.ogg"),
+    LASER_1("laser-1.wav"),
     /** Laser 2 - A energetic laser firing sound, well-suited for fast-paced sci-fi game actions or dynamic UI elements that require a powerful burst. */
-    LASER_2("laser-2.ogg"),
+    LASER_2("laser-2.wav"),
     /** Laser 3 - A medium-pitched laser sound with a clear attack, great for standard sci-fi weapon feedback or focused UI interactions. */
-    LASER_3("laser-3.ogg"),
+    LASER_3("laser-3.wav"),
     /** Laser 4 - A crisp, futuristic laser sound, suitable for precise shots or technological feedback in a UI or game setting. */
-    LASER_4("laser-4.ogg"),
+    LASER_4("laser-4.wav"),
     /** Laser 5 - A distinct, synthetic laser sound with a quick decay, ideal for rapid-fire weapon effects or snappy UI confirmations. */
-    LASER_5("laser-5.ogg"),
+    LASER_5("laser-5.wav"),
     /** Laser 6 - A focused laser sound with a moderate pitch, versatile for various sci-fi game actions or interactive UI feedback. */
-    LASER_6("laser-6.ogg"),
+    LASER_6("laser-6.wav"),
     /** Laser 7 - A sharp, clean laser shot sound, effective for quick hits or clear selection confirmations in a futuristic UI. */
-    LASER_7("laser-7.ogg"),
+    LASER_7("laser-7.wav"),
     /** Laser 8 - A deep, resonant laser sound with a clear impact, suitable for more powerful weapon shots or significant UI actions. */
-    LASER_8("laser-8.ogg"),
+    LASER_8("laser-8.wav"),
     /** Laser 9 - A bright, quick laser sound, ideal for rapid-fire weapon effects or energetic feedback in a sci-fi user interface. */
-    LASER_9("laser-9.ogg"),
+    LASER_9("laser-9.wav"),
     /** Laser Large 000 - A powerful, deep laser blast sound, best for heavy weapon firing or a significant, impactful action in a futuristic game. */
-    LASER_LARGE_000("laser-large-000.ogg"),
+    LASER_LARGE_000("laser-large-000.wav"),
     /** Laser Large 001 - A strong, resonating large laser sound, suitable for a main weapon fire or a dramatic, high-energy UI event. */
-    LASER_LARGE_001("laser-large-001.ogg"),
+    LASER_LARGE_001("laser-large-001.wav"),
     /** Laser Large 002 - A deep and sustained large laser fire sound, perfect for a charged shot or a powerful, continuous action in a sci-fi game. */
-    LASER_LARGE_002("laser-large-002.ogg"),
+    LASER_LARGE_002("laser-large-002.wav"),
     /** Laser Large 003 - A booming large laser sound, ideal for a destructive weapon or a significant, screen-shaking event in a futuristic UI. */
-    LASER_LARGE_003("laser-large-003.ogg"),
+    LASER_LARGE_003("laser-large-003.wav"),
     /** Laser Large 004 - A robust and long-lasting large laser sound, conveying immense power, suitable for ultimate attacks or major system activations. */
-    LASER_LARGE_004("laser-large-004.ogg"),
+    LASER_LARGE_004("laser-large-004.wav"),
     /** Laser Retro 000 - A classic, short 'pew' laser sound reminiscent of retro arcade games, perfect for simple clicks or playful sci-fi interactions. */
-    LASER_RETRO_000("laser-retro-000.ogg"),
+    LASER_RETRO_000("laser-retro-000.wav"),
     /** Laser Retro 001 - A quick, bright retro laser sound, great for fast-paced arcade-style UI elements or simple feedback. */
-    LASER_RETRO_001("laser-retro-001.ogg"),
+    LASER_RETRO_001("laser-retro-001.wav"),
     /** Laser Retro 002 - A punchy retro laser sound, ideal for impactful clicks, selections, or small projectile firing in a vintage-style game. */
-    LASER_RETRO_002("laser-retro-002.ogg"),
+    LASER_RETRO_002("laser-retro-002.wav"),
     /** Laser Retro 003 - A distinct, short retro laser sound, perfect for confirming actions or firing light weapons in a pixel-art style game. */
-    LASER_RETRO_003("laser-retro-003.ogg"),
+    LASER_RETRO_003("laser-retro-003.wav"),
     /** Laser Retro 004 - A slightly elongated retro laser sound, suitable for energy blasts or confirming more deliberate selections in an old-school UI. */
-    LASER_RETRO_004("laser-retro-004.ogg"),
+    LASER_RETRO_004("laser-retro-004.wav"),
     /** Laser Small 000 - A subtle, small laser 'pew' sound, great for minor UI interactions, menu navigation, or light sci-fi effects. */
-    LASER_SMALL_000("laser-small-000.ogg"),
+    LASER_SMALL_000("laser-small-000.wav"),
     /** Laser Small 001 - A quick, delicate small laser sound, ideal for button presses, hover feedback, or light sci-fi accents in a UI. */
-    LASER_SMALL_001("laser-small-001.ogg"),
+    LASER_SMALL_001("laser-small-001.wav"),
     /** Laser Small 002 - A slightly longer and more prominent small laser sound, suitable for confirming selections or low-power weapon firing in a game. */
-    LASER_SMALL_002("laser-small-002.ogg"),
+    LASER_SMALL_002("laser-small-002.wav"),
     /** Laser Small 003 - A short, distinct small laser sound with a gentle sweep, perfect for elegant sci-fi UI elements or subtle feedback. */
-    LASER_SMALL_003("laser-small-003.ogg"),
+    LASER_SMALL_003("laser-small-003.wav"),
     /** Laser Small 004 - A concise, sharp small laser sound, best for quick confirmations, alerts, or light projectile effects in a futuristic interface. */
-    LASER_SMALL_004("laser-small-004.ogg"),
+    LASER_SMALL_004("laser-small-004.wav"),
     /** Loser - A spoken 'loser' voice, ideal for humorous or sarcastic negative feedback, especially in a game-over scenario. */
-    LOSER("loser.ogg"),
+    LOSER("loser.wav"),
     /** Low Down - A subtle, low-frequency sound that slowly descends, useful for indicating a transition to a deeper state or a minor UI warning. */
-    LOW_DOWN("low-down.ogg"),
+    LOW_DOWN("low-down.wav"),
     /** Low Frequency Explosion 000 - A powerful, deep low-frequency explosion, ideal for conveying a heavy impact, a critical error, or a catastrophic event in a UI or game. */
-    LOW_FREQUENCY_EXPLOSION_000("low-frequency-explosion-000.ogg"),
+    LOW_FREQUENCY_EXPLOSION_000("low-frequency-explosion-000.wav"),
     /** Low Frequency Explosion 001 - A punchy, low-frequency explosion sound, suitable for a more concise heavy impact or a significant negative feedback action. */
-    LOW_FREQUENCY_EXPLOSION_001("low-frequency-explosion-001.ogg"),
+    LOW_FREQUENCY_EXPLOSION_001("low-frequency-explosion-001.wav"),
     /** Low Random - A subtle, low-pitched random tone, useful for background UI ambience or non-critical system notifications. */
-    LOW_RANDOM("low-random.ogg"),
+    LOW_RANDOM("low-random.wav"),
     /** Low Three Tone - A distinct three-tone sequence in a low register, great for specific system alerts, critical feedback, or important UI notifications. */
-    LOW_THREE_TONE("low-three-tone.ogg"),
+    LOW_THREE_TONE("low-three-tone.wav"),
     /** Maximize 001 - A quick, rising sound effect, perfect for animating the maximization of a window, expanding a panel, or opening a modal. */
-    MAXIMIZE_001("maximize-001.ogg"),
+    MAXIMIZE_001("maximize-001.wav"),
     /** Maximize 002 - A clean, ascending sound that suggests expansion, ideal for window restoration, menu reveal, or content display transitions. */
-    MAXIMIZE_002("maximize-002.ogg"),
+    MAXIMIZE_002("maximize-002.wav"),
     /** Maximize 003 - A concise and sharp sound, well-suited for a snappy window maximize action or a quick expansion animation in a user interface. */
-    MAXIMIZE_003("maximize-003.ogg"),
+    MAXIMIZE_003("maximize-003.wav"),
     /** Maximize 004 - A slightly longer, fluid sound suggesting a smooth expansion, perfect for larger window maximizations or panel reveals. */
-    MAXIMIZE_004("maximize-004.ogg"),
+    MAXIMIZE_004("maximize-004.wav"),
     /** Maximize 005 - A pronounced, ascending sound with a clear finish, suitable for impactful maximization events or significant section expansions. */
-    MAXIMIZE_005("maximize-005.ogg"),
+    MAXIMIZE_005("maximize-005.wav"),
     /** Maximize 006 - A clean, moderate maximize sound that provides clear feedback for expanding UI elements like drawers or sub-menus. */
-    MAXIMIZE_006("maximize-006.ogg"),
+    MAXIMIZE_006("maximize-006.wav"),
     /** Maximize 007 - A very short, snappy maximize sound, ideal for rapid UI element expansions or quick toggle feedback. */
-    MAXIMIZE_007("maximize-007.ogg"),
+    MAXIMIZE_007("maximize-007.wav"),
     /** Maximize 008 - A subtle, quick maximize sound with a soft landing, best for gentle window expansions or smooth UI component reveals. */
-    MAXIMIZE_008("maximize-008.ogg"),
+    MAXIMIZE_008("maximize-008.wav"),
     /** Maximize 009 - A quick, expanding sound, ideal for indicating a window or element has expanded to fill the screen or a larger area. */
-    MAXIMIZE_009("maximize-009.ogg"),
+    MAXIMIZE_009("maximize-009.wav"),
     /** Metal Click - A distinct, sharp metal click sound, suitable for tactile feedback when a physical-looking UI element is pressed or a setting is toggled. */
-    METAL_CLICK("metal-click.ogg"),
+    METAL_CLICK("metal-click.wav"),
     /** Metal Latch - A clear metal latch sound, perfect for confirming a secure closure or a successful lock of a UI component, like saving settings or closing a secure modal. */
-    METAL_LATCH("metal-latch.ogg"),
+    METAL_LATCH("metal-latch.wav"),
     /** Metal Pot 1 - A resonant metal pot sound, perhaps for a humorous or distinct impact effect in a game UI or to signify an item drop or collection. */
-    METAL_POT_1("metal-pot-1.ogg"),
+    METAL_POT_1("metal-pot-1.wav"),
     /** Metal Pot 2 - A slightly shorter, resonant metal pot sound, good for a lighter impact or item interaction in a game or interactive application. */
-    METAL_POT_2("metal-pot-2.ogg"),
+    METAL_POT_2("metal-pot-2.wav"),
     /** Metal Pot 3 - A brief, sharp metal pot sound, useful for a quick, percussive feedback when an item is tapped or a small impact occurs. */
-    METAL_POT_3("metal-pot-3.ogg"),
+    METAL_POT_3("metal-pot-3.wav"),
     /** Minimize 001 - A soft, receding sound, ideal for indicating a window or element has minimized or closed smoothly. */
-    MINIMIZE_001("minimize-001.ogg"),
+    MINIMIZE_001("minimize-001.wav"),
     /** Minimize 002 - A smooth, receding sound, good for conveying an element shrinking or closing in a graceful UI interaction. */
-    MINIMIZE_002("minimize-002.ogg"),
+    MINIMIZE_002("minimize-002.wav"),
     /** Minimize 003 - A quick, subtle shrinking sound, perfect for a discreet UI element minimizing or receding from view. */
-    MINIMIZE_003("minimize-003.ogg"),
+    MINIMIZE_003("minimize-003.wav"),
     /** Minimize 004 - A slightly more pronounced, quick diminishing sound, suitable for a standard window minimization or a UI component folding away. */
-    MINIMIZE_004("minimize-004.ogg"),
+    MINIMIZE_004("minimize-004.wav"),
     /** Minimize 005 - A distinct, drawn-out diminishing sound, effective for a noticeable UI element minimization or a panel retracting. */
-    MINIMIZE_005("minimize-005.ogg"),
+    MINIMIZE_005("minimize-005.wav"),
     /** Minimize 006 - A clean, quick receding sound, well-suited for a responsive UI that minimizes elements efficiently. */
-    MINIMIZE_006("minimize-006.ogg"),
+    MINIMIZE_006("minimize-006.wav"),
     /** Minimize 007 - A very short and subtle receding sound, useful for extremely brief UI minimizations or elements disappearing without drawing much attention. */
-    MINIMIZE_007("minimize-007.ogg"),
+    MINIMIZE_007("minimize-007.wav"),
     /** Minimize 008 - A sharp, quick diminishing sound, perfect for a snappy UI response when an element minimizes. */
-    MINIMIZE_008("minimize-008.ogg"),
+    MINIMIZE_008("minimize-008.wav"),
     /** Minimize 009 - A concise, receding sound, indicating an element has minimized quickly and effectively. */
-    MINIMIZE_009("minimize-009.ogg"),
+    MINIMIZE_009("minimize-009.wav"),
     /** Multi Kill - An intense, impactful announcement sound, ideal for marking a significant achievement or combo in a game UI. */
-    MULTI_KILL("multi-kill.ogg"),
+    MULTI_KILL("multi-kill.wav"),
     /** Open 001 - A very short, upward-moving sound, suitable for a quick UI element opening or revealing itself, like a small dropdown menu. */
-    OPEN_001("open-001.ogg"),
+    OPEN_001("open-001.wav"),
     /** Open 002 - A clean, slightly longer opening sound, good for a standard UI element expansion or a modal dialog appearing. */
-    OPEN_002("open-002.ogg"),
+    OPEN_002("open-002.wav"),
     /** Open 003 - A smooth, distinct opening sound, effective for a prominent UI component appearing or a new section becoming visible. */
-    OPEN_003("open-003.ogg"),
+    OPEN_003("open-003.wav"),
     /** Open 004 - A fluid and clear opening sound, ideal for a refined UI experience where elements elegantly expand or appear. */
-    OPEN_004("open-004.ogg"),
+    OPEN_004("open-004.wav"),
     /** Pep Sound 1 - A bright, energetic "pep" sound, perfect for encouraging positive actions or indicating a small boost in a game or app. */
-    PEP_SOUND_1("pep-sound-1.ogg"),
+    PEP_SOUND_1("pep-sound-1.wav"),
     /** Pep Sound 2 - A distinct, uplifting "pep" sound, useful for positive feedback or minor successful actions within an application. */
-    PEP_SOUND_2("pep-sound-2.ogg"),
+    PEP_SOUND_2("pep-sound-2.wav"),
     /** Pep Sound 3 - A quick, cheerful "pep" sound, great for subtle positive reinforcement or a playful item interaction. */
-    PEP_SOUND_3("pep-sound-3.ogg"),
+    PEP_SOUND_3("pep-sound-3.wav"),
     /** Pep Sound 4 - A light and ascending "pep" sound, ideal for indicating a small gain, level up, or positive progression. */
-    PEP_SOUND_4("pep-sound-4.ogg"),
+    PEP_SOUND_4("pep-sound-4.wav"),
     /** Pep Sound 5 - A short, bright "pep" sound, suitable for quick, positive feedback on user actions or small in-game rewards. */
-    PEP_SOUND_5("pep-sound-5.ogg"),
+    PEP_SOUND_5("pep-sound-5.wav"),
     /** Phase Jump 1 - A futuristic, warping sound, perfect for sci-fi UI transitions, teleportation effects, or a distinct "jump" action in a game. */
-    PHASE_JUMP_1("phase-jump-1.ogg"),
+    PHASE_JUMP_1("phase-jump-1.wav"),
     /** Phase Jump 2 - A slightly more abrupt, futuristic jump sound, effective for quick, sudden transitions or movement in a sci-fi interface. */
-    PHASE_JUMP_2("phase-jump-2.ogg"),
+    PHASE_JUMP_2("phase-jump-2.wav"),
     /** Phase Jump 3 - A focused, energetic phase jump sound, suitable for a clear and impactful transition or teleport in a futuristic setting. */
-    PHASE_JUMP_3("phase-jump-3.ogg"),
+    PHASE_JUMP_3("phase-jump-3.wav"),
     /** Phase Jump 4 - A swift, sci-fi jump sound, ideal for fast-paced transitions or instantaneous shifts in a futuristic UI. */
-    PHASE_JUMP_4("phase-jump-4.ogg"),
+    PHASE_JUMP_4("phase-jump-4.wav"),
     /** Phase Jump 5 - A brief, clean phase jump sound, perfect for subtle yet distinct futuristic transitions or quick portal activations. */
-    PHASE_JUMP_5("phase-jump-5.ogg"),
+    PHASE_JUMP_5("phase-jump-5.wav"),
     /** Phaser Down 1 - A descending, sci-fi "phaser down" sound, suitable for indicating a decrease, deactivation, or power-down effect in a futuristic UI. */
-    PHASER_DOWN_1("phaser-down-1.ogg"),
+    PHASER_DOWN_1("phaser-down-1.wav"),
     /** Phaser Down 2 - A quick, clean descending phaser sound, good for rapid deactivation or a subtle energy drain in a sci-fi interface. */
-    PHASER_DOWN_2("phaser-down-2.ogg"),
+    PHASER_DOWN_2("phaser-down-2.wav"),
     /** Phaser Down 3 - A distinct, longer descending phaser sound, effective for a noticeable power reduction or a critical system deactivation. */
-    PHASER_DOWN_3("phaser-down-3.ogg"),
+    PHASER_DOWN_3("phaser-down-3.wav"),
     /** Phaser Up 1 - An ascending, sci-fi "phaser up" sound, ideal for indicating an increase, activation, or power-up effect in a futuristic UI. */
-    PHASER_UP_1("phaser-up-1.ogg"),
+    PHASER_UP_1("phaser-up-1.wav"),
     /** Phaser Up 2 - A quick, clean ascending phaser sound, good for rapid activation or a subtle energy gain in a sci-fi interface. */
-    PHASER_UP_2("phaser-up-2.ogg"),
+    PHASER_UP_2("phaser-up-2.wav"),
     /** Phaser Up 3 - A distinct, longer ascending phaser sound, effective for a noticeable power increase or a system coming online. */
-    PHASER_UP_3("phaser-up-3.ogg"),
+    PHASER_UP_3("phaser-up-3.wav"),
     /** Phaser Up 4 - A concise, energetic ascending phaser sound, suitable for clear activation feedback or a quick power surge in a sci-fi UI. */
-    PHASER_UP_4("phaser-up-4.ogg"),
+    PHASER_UP_4("phaser-up-4.wav"),
     /** Phaser Up 5 - A brief, sharp ascending phaser sound, perfect for quick, subtle activations or small power gains in a futuristic interface. */
-    PHASER_UP_5("phaser-up-5.ogg"),
+    PHASER_UP_5("phaser-up-5.wav"),
     /** Phaser Up 6 - A clean, quick ascending phaser sound, well-suited for responsive futuristic UI elements powering up or becoming active. */
-    PHASER_UP_6("phaser-up-6.ogg"),
+    PHASER_UP_6("phaser-up-6.wav"),
     /** Phaser Up 7 - A smooth, energetic ascending phaser sound, ideal for fluid power-up sequences or system activations in a futuristic UI. */
-    PHASER_UP_7("phaser-up-7.ogg"),
+    PHASER_UP_7("phaser-up-7.wav"),
     /** Player 1 - A dynamic and distinct "player" sound, likely for a game UI to indicate player selection, turn start, or a character specific event. */
-    PLAYER_1("player-1.ogg"),
+    PLAYER_1("player-1.wav"),
     /** Player 2 - A variant of the "player" sound, providing a slightly different but equally dynamic audio cue for player-related events in games. */
-    PLAYER_2("player-2.ogg"),
+    PLAYER_2("player-2.wav"),
     /** Pluck 001 - A very short, crisp, single pluck sound, perfect for subtle button feedback, menu navigation, or a light touch interaction. */
-    PLUCK_001("pluck-001.ogg"),
+    PLUCK_001("pluck-001.wav"),
     /** Pluck 002 - A slightly longer, clean pluck sound, suitable for a more pronounced confirmation or an interactive element being gently activated. */
-    PLUCK_002("pluck-002.ogg"),
+    PLUCK_002("pluck-002.wav"),
     /** Power Up 1 - An extended, magical-sounding power-up sound, excellent for significant ability gains, level-ups, or item collection in a game UI. */
-    POWER_UP_1("power-up-1.ogg"),
+    POWER_UP_1("power-up-1.wav"),
     /** Power Up 10 - A robust, medium-length power-up sound, conveying a strong but concise boost or positive effect in a game. */
-    POWER_UP_10("power-up-10.ogg"),
+    POWER_UP_10("power-up-10.wav"),
     /** Power Up 11 - A distinct and energetic power-up sound, suitable for a clear indication of a new ability or a significant buff. */
-    POWER_UP_11("power-up-11.ogg"),
+    POWER_UP_11("power-up-11.wav"),
     /** Power Up 12 - A broad, impactful power-up sound with a rich texture, ideal for major achievements or game-changing upgrades. */
-    POWER_UP_12("power-up-12.ogg"),
+    POWER_UP_12("power-up-12.wav"),
     /** Power Up 2 - A quick, bright power-up sound, perfect for minor enhancements or small boosts in a game or interactive experience. */
-    POWER_UP_2("power-up-2.ogg"),
+    POWER_UP_2("power-up-2.wav"),
     /** Power Up 3 - A sustained and ascending power-up sound, indicating a gradual but strong increase in power or status. */
-    POWER_UP_3("power-up-3.ogg"),
+    POWER_UP_3("power-up-3.wav"),
     /** Power Up 4 - A bright, short ascending melody, perfect for indicating a successful action, gaining an item, or a level up in a game. */
-    POWER_UP_4("power-up-4.ogg"),
+    POWER_UP_4("power-up-4.wav"),
     /** Power Up 5 - A bright, short ascending melody, perfect for indicating a successful action, gaining an item, or a level up in a game. */
-    POWER_UP_5("power-up-5.ogg"),
+    POWER_UP_5("power-up-5.wav"),
     /** Power Up 6 - A bright, short ascending melody, perfect for indicating a successful action, gaining an item, or a level up in a game. */
-    POWER_UP_6("power-up-6.ogg"),
+    POWER_UP_6("power-up-6.wav"),
     /** Power Up 7 - A bright, short ascending melody, perfect for indicating a successful action, gaining an item, or a level up in a game. */
-    POWER_UP_7("power-up-7.ogg"),
+    POWER_UP_7("power-up-7.wav"),
     /** Power Up 8 - A bright, short ascending melody, perfect for indicating a successful action, gaining an item, or a level up in a game. */
-    POWER_UP_8("power-up-8.ogg"),
+    POWER_UP_8("power-up-8.wav"),
     /** Power Up 9 - A bright, short ascending melody, perfect for indicating a successful action, gaining an item, or a level up in a game. */
-    POWER_UP_9("power-up-9.ogg"),
+    POWER_UP_9("power-up-9.wav"),
     /** Prepare Yourself - A commanding, deep voice stating 'Prepare Yourself', ideal for a game's pre-battle screen, an impending challenge, or a dramatic countdown. */
-    PREPARE_YOURSELF("prepare-yourself.ogg"),
+    PREPARE_YOURSELF("prepare-yourself.wav"),
     /** Question 001 - A short, light, inquisitive chime, well-suited for prompting user input, presenting a quiz question, or indicating a new query in an interactive experience. */
-    QUESTION_001("question-001.ogg"),
+    QUESTION_001("question-001.wav"),
     /** Question 002 - A short, light, inquisitive chime, well-suited for prompting user input, presenting a quiz question, or indicating a new query in an interactive experience. */
-    QUESTION_002("question-002.ogg"),
+    QUESTION_002("question-002.wav"),
     /** Question 003 - A short, light, inquisitive chime, well-suited for prompting user input, presenting a quiz question, or indicating a new query in an interactive experience. */
-    QUESTION_003("question-003.ogg"),
+    QUESTION_003("question-003.wav"),
     /** Question 004 - A short, light, inquisitive chime, well-suited for prompting user input, presenting a quiz question, or indicating a new query in an interactive experience. */
-    QUESTION_004("question-004.ogg"),
+    QUESTION_004("question-004.wav"),
     /** Round 1 - A clear, distinct voice announcing a new 'Round 1', perfect for signaling the start of a new game phase or a challenge in a competitive environment. */
-    ROUND_1("round-1.ogg"),
+    ROUND_1("round-1.wav"),
     /** Round 2 - A clear, distinct voice announcing a new 'Round 2', perfect for signaling the start of a new game phase or a challenge in a competitive environment. */
-    ROUND_2("round-2.ogg"),
+    ROUND_2("round-2.wav"),
     /** Round 3 - A clear, distinct voice announcing a new 'Round 3', perfect for signaling the start of a new game phase or a challenge in a competitive environment. */
-    ROUND_3("round-3.ogg"),
+    ROUND_3("round-3.wav"),
     /** Round 4 - A clear, distinct voice announcing a new 'Round 4', perfect for signaling the start of a new game phase or a challenge in a competitive environment. */
-    ROUND_4("round-4.ogg"),
+    ROUND_4("round-4.wav"),
     /** Round 5 - A clear, distinct voice announcing a new 'Round 5', perfect for signaling the start of a new game phase or a challenge in a competitive environment. */
-    ROUND_5("round-5.ogg"),
+    ROUND_5("round-5.wav"),
     /** Scratch 001 - A quick, sharp scratching sound, suitable for conveying a rough texture interaction, a minor error, or a quick, almost percussive UI feedback. */
-    SCRATCH_001("scratch-001.ogg"),
+    SCRATCH_001("scratch-001.wav"),
     /** Scratch 002 - A quick, sharp scratching sound, suitable for conveying a rough texture interaction, a minor error, or a quick, almost percussive UI feedback. */
-    SCRATCH_002("scratch-002.ogg"),
+    SCRATCH_002("scratch-002.wav"),
     /** Scratch 003 - A quick, sharp scratching sound, suitable for conveying a rough texture interaction, a minor error, or a quick, almost percussive UI feedback. */
-    SCRATCH_003("scratch-003.ogg"),
+    SCRATCH_003("scratch-003.wav"),
     /** Scratch 004 - A quick, sharp scratching sound, suitable for conveying a rough texture interaction, a minor error, or a quick, almost percussive UI feedback. */
-    SCRATCH_004("scratch-004.ogg"),
+    SCRATCH_004("scratch-004.wav"),
     /** Scratch 005 - A quick, sharp scratching sound, suitable for conveying a rough texture interaction, a minor error, or a quick, almost percussive UI feedback. */
-    SCRATCH_005("scratch-005.ogg"),
+    SCRATCH_005("scratch-005.wav"),
     /** Scroll 001 - A smooth, continuous scrolling sound effect, ideal for indicating content navigation, a list moving, or a wheel spinning within a UI. */
-    SCROLL_001("scroll-001.ogg"),
+    SCROLL_001("scroll-001.wav"),
     /** Scroll 002 - A smooth, continuous scrolling sound effect, ideal for indicating content navigation, a list moving, or a wheel spinning within a UI. */
-    SCROLL_002("scroll-002.ogg"),
+    SCROLL_002("scroll-002.wav"),
     /** Scroll 003 - A smooth, continuous scrolling sound effect, ideal for indicating content navigation, a list moving, or a wheel spinning within a UI. */
-    SCROLL_003("scroll-003.ogg"),
+    SCROLL_003("scroll-003.wav"),
     /** Scroll 004 - A smooth, continuous scrolling sound effect, ideal for indicating content navigation, a list moving, or a wheel spinning within a UI. */
-    SCROLL_004("scroll-004.ogg"),
+    SCROLL_004("scroll-004.wav"),
     /** Scroll 005 - A smooth, continuous scrolling sound effect, ideal for indicating content navigation, a list moving, or a wheel spinning within a UI. */
-    SCROLL_005("scroll-005.ogg"),
+    SCROLL_005("scroll-005.wav"),
     /** Select 001 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_001("select-001.ogg"),
+    SELECT_001("select-001.wav"),
     /** Select 002 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_002("select-002.ogg"),
+    SELECT_002("select-002.wav"),
     /** Select 003 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_003("select-003.ogg"),
+    SELECT_003("select-003.wav"),
     /** Select 004 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_004("select-004.ogg"),
+    SELECT_004("select-004.wav"),
     /** Select 005 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_005("select-005.ogg"),
+    SELECT_005("select-005.wav"),
     /** Select 006 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_006("select-006.ogg"),
+    SELECT_006("select-006.wav"),
     /** Select 007 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_007("select-007.ogg"),
+    SELECT_007("select-007.wav"),
     /** Select 008 - A distinct, short sound indicating a successful selection, ideal for button presses, menu choices, or confirming an option in an interactive interface. */
-    SELECT_008("select-008.ogg"),
+    SELECT_008("select-008.wav"),
     /** Slime 000 - A wet, squishy, and gooey sound, perfect for creature interactions, material changes, or playful, unusual UI feedback in a fantasy or casual game. */
-    SLIME_000("slime-000.ogg"),
+    SLIME_000("slime-000.wav"),
     /** Slime 001 - A wet, squishy, and gooey sound, perfect for creature interactions, material changes, or playful, unusual UI feedback in a fantasy or casual game. */
-    SLIME_001("slime-001.ogg"),
+    SLIME_001("slime-001.wav"),
     /** Space Engine 000 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_000("space-engine-000.ogg"),
+    SPACE_ENGINE_000("space-engine-000.wav"),
     /** Space Engine 001 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_001("space-engine-001.ogg"),
+    SPACE_ENGINE_001("space-engine-001.wav"),
     /** Space Engine 002 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_002("space-engine-002.ogg"),
+    SPACE_ENGINE_002("space-engine-002.wav"),
     /** Space Engine 003 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_003("space-engine-003.ogg"),
+    SPACE_ENGINE_003("space-engine-003.wav"),
     /** Space Engine Large 000 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LARGE_000("space-engine-large-000.ogg"),
+    SPACE_ENGINE_LARGE_000("space-engine-large-000.wav"),
     /** Space Engine Large 001 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LARGE_001("space-engine-large-001.ogg"),
+    SPACE_ENGINE_LARGE_001("space-engine-large-001.wav"),
     /** Space Engine Large 002 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LARGE_002("space-engine-large-002.ogg"),
+    SPACE_ENGINE_LARGE_002("space-engine-large-002.wav"),
     /** Space Engine Large 003 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LARGE_003("space-engine-large-003.ogg"),
+    SPACE_ENGINE_LARGE_003("space-engine-large-003.wav"),
     /** Space Engine Large 004 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LARGE_004("space-engine-large-004.ogg"),
+    SPACE_ENGINE_LARGE_004("space-engine-large-004.wav"),
     /** Space Engine Low 000 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LOW_000("space-engine-low-000.ogg"),
+    SPACE_ENGINE_LOW_000("space-engine-low-000.wav"),
     /** Space Engine Low 001 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LOW_001("space-engine-low-001.ogg"),
+    SPACE_ENGINE_LOW_001("space-engine-low-001.wav"),
     /** Space Engine Low 002 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LOW_002("space-engine-low-002.ogg"),
+    SPACE_ENGINE_LOW_002("space-engine-low-002.wav"),
     /** Space Engine Low 003 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LOW_003("space-engine-low-003.ogg"),
+    SPACE_ENGINE_LOW_003("space-engine-low-003.wav"),
     /** Space Engine Low 004 - A continuous, deep, and humming space engine sound, suitable for background ambiance, indicating constant motion, or a spaceship's active state in a sci-fi interface. */
-    SPACE_ENGINE_LOW_004("space-engine-low-004.ogg"),
+    SPACE_ENGINE_LOW_004("space-engine-low-004.wav"),
     /** Space Engine Small 000 - A continuous, low-frequency hum suggestive of a small spacecraft engine, ideal for background ambience in a futuristic or space-themed UI or game. */
-    SPACE_ENGINE_SMALL_000("space-engine-small-000.ogg"),
+    SPACE_ENGINE_SMALL_000("space-engine-small-000.wav"),
     /** Space Engine Small 001 - A continuous, low-frequency hum suggestive of a small spacecraft engine, ideal for background ambience in a futuristic or space-themed UI or game. */
-    SPACE_ENGINE_SMALL_001("space-engine-small-001.ogg"),
+    SPACE_ENGINE_SMALL_001("space-engine-small-001.wav"),
     /** Space Engine Small 002 - A continuous, low-frequency hum suggestive of a small spacecraft engine, ideal for background ambience in a futuristic or space-themed UI or game. */
-    SPACE_ENGINE_SMALL_002("space-engine-small-002.ogg"),
+    SPACE_ENGINE_SMALL_002("space-engine-small-002.wav"),
     /** Space Engine Small 003 - A continuous, low-frequency hum suggestive of a small spacecraft engine, ideal for background ambience in a futuristic or space-themed UI or game. */
-    SPACE_ENGINE_SMALL_003("space-engine-small-003.ogg"),
+    SPACE_ENGINE_SMALL_003("space-engine-small-003.wav"),
     /** Space Engine Small 004 - A continuous, low-frequency hum suggestive of a small spacecraft engine, ideal for background ambience in a futuristic or space-themed UI or game. */
-    SPACE_ENGINE_SMALL_004("space-engine-small-004.ogg"),
+    SPACE_ENGINE_SMALL_004("space-engine-small-004.wav"),
     /** Space Trash 1 - A short, metallic clattering sound with a sci-fi flair, perfect for indicating an item being discarded, an inventory update, or a minor impact in a space-themed game. */
-    SPACE_TRASH_1("space-trash-1.ogg"),
+    SPACE_TRASH_1("space-trash-1.wav"),
     /** Space Trash 2 - A short, metallic clattering sound with a sci-fi flair, perfect for indicating an item being discarded, an inventory update, or a minor impact in a space-themed game. */
-    SPACE_TRASH_2("space-trash-2.ogg"),
+    SPACE_TRASH_2("space-trash-2.wav"),
     /** Space Trash 3 - A short, metallic clattering sound with a sci-fi flair, perfect for indicating an item being discarded, an inventory update, or a minor impact in a space-themed game. */
-    SPACE_TRASH_3("space-trash-3.ogg"),
+    SPACE_TRASH_3("space-trash-3.wav"),
     /** Space Trash 4 - A short, metallic clattering sound with a sci-fi flair, perfect for indicating an item being discarded, an inventory update, or a minor impact in a space-themed game. */
-    SPACE_TRASH_4("space-trash-4.ogg"),
+    SPACE_TRASH_4("space-trash-4.wav"),
     /** Space Trash 5 - A short, metallic clattering sound with a sci-fi flair, perfect for indicating an item being discarded, an inventory update, or a minor impact in a space-themed game. */
-    SPACE_TRASH_5("space-trash-5.ogg"),
+    SPACE_TRASH_5("space-trash-5.wav"),
     /** Story Mode - A brief, epic or dramatic musical sting, ideal for announcing the start of a story mode, a new chapter, or an important game event. */
-    STORY_MODE("story-mode.ogg"),
+    STORY_MODE("story-mode.wav"),
     /** Sudden Death - An intense, urgent, and climactic musical announcement, best used to signal a "sudden death" event in a competitive game or a critical time limit. */
-    SUDDEN_DEATH("sudden-death.ogg"),
+    SUDDEN_DEATH("sudden-death.wav"),
     /** Survival Mode - A serious and atmospheric musical sting, suitable for indicating the activation of a "survival mode" or entering a challenging game state. */
-    SURVIVAL_MODE("survival-mode.ogg"),
+    SURVIVAL_MODE("survival-mode.wav"),
     /** Switch 001 - A distinct, digital clicking sound, perfect for confirming a toggle or switch action in a clean and responsive UI. */
-    SWITCH_001("switch-001.ogg"),
+    SWITCH_001("switch-001.wav"),
     /** Switch 002 - A distinct, digital clicking sound, perfect for confirming a toggle or switch action in a clean and responsive UI. */
-    SWITCH_002("switch-002.ogg"),
+    SWITCH_002("switch-002.wav"),
     /** Switch 003 - A distinct, digital clicking sound, perfect for confirming a toggle or switch action in a clean and responsive UI. */
-    SWITCH_003("switch-003.ogg"),
+    SWITCH_003("switch-003.wav"),
     /** Switch 004 - A distinct, digital clicking sound, perfect for confirming a toggle or switch action in a clean and responsive UI. */
-    SWITCH_004("switch-004.ogg"),
+    SWITCH_004("switch-004.wav"),
     /** Switch 005 - A distinct, digital clicking sound, perfect for confirming a toggle or switch action in a clean and responsive UI. */
-    SWITCH_005("switch-005.ogg"),
+    SWITCH_005("switch-005.wav"),
     /** Switch 006 - A distinct, digital clicking sound, perfect for confirming a toggle or switch action in a clean and responsive UI. */
-    SWITCH_006("switch-006.ogg"),
+    SWITCH_006("switch-006.wav"),
     /** Switch 007 - A distinct, digital clicking sound, perfect for confirming a toggle or switch action in a clean and responsive UI. */
-    SWITCH_007("switch-007.ogg"),
+    SWITCH_007("switch-007.wav"),
     /** Three Tone 1 - A short, ascending three-tone chime, suitable for positive confirmations, task completions, or successful notifications. */
-    THREE_TONE_1("three-tone-1.ogg"),
+    THREE_TONE_1("three-tone-1.wav"),
     /** Three Tone 2 - A short, ascending three-tone chime, suitable for positive confirmations, task completions, or successful notifications. */
-    THREE_TONE_2("three-tone-2.ogg"),
+    THREE_TONE_2("three-tone-2.wav"),
     /** Thruster Fire 000 - A sustained, powerful whooshing and rumbling sound, resembling a spaceship's thrusters igniting, ideal for conveying movement or power in a sci-fi environment. */
-    THRUSTER_FIRE_000("thruster-fire-000.ogg"),
+    THRUSTER_FIRE_000("thruster-fire-000.wav"),
     /** Thruster Fire 001 - A sustained, powerful whooshing and rumbling sound, resembling a spaceship's thrusters igniting, ideal for conveying movement or power in a sci-fi environment. */
-    THRUSTER_FIRE_001("thruster-fire-001.ogg"),
+    THRUSTER_FIRE_001("thruster-fire-001.wav"),
     /** Thruster Fire 002 - A sustained, powerful whooshing and rumbling sound, resembling a spaceship's thrusters igniting, ideal for conveying movement or power in a sci-fi environment. */
-    THRUSTER_FIRE_002("thruster-fire-002.ogg"),
+    THRUSTER_FIRE_002("thruster-fire-002.wav"),
     /** Thruster Fire 003 - A sustained, powerful whooshing and rumbling sound, resembling a spaceship's thrusters igniting, ideal for conveying movement or power in a sci-fi environment. */
-    THRUSTER_FIRE_003("thruster-fire-003.ogg"),
+    THRUSTER_FIRE_003("thruster-fire-003.wav"),
     /** Thruster Fire 004 - A sustained, powerful whooshing and rumbling sound, resembling a spaceship's thrusters igniting, ideal for conveying movement or power in a sci-fi environment. */
-    THRUSTER_FIRE_004("thruster-fire-004.ogg"),
+    THRUSTER_FIRE_004("thruster-fire-004.wav"),
     /** Tick 001 - A very short, sharp click sound, suitable for subtle feedback on small interactions like checkbox selections or incremental adjustments. */
-    TICK_001("tick-001.ogg"),
+    TICK_001("tick-001.wav"),
     /** Tick 002 - A very short, sharp click sound, suitable for subtle feedback on small interactions like checkbox selections or incremental adjustments. */
-    TICK_002("tick-002.ogg"),
+    TICK_002("tick-002.wav"),
     /** Tick 004 - A very short, sharp click sound, suitable for subtle feedback on small interactions like checkbox selections or incremental adjustments. */
-    TICK_004("tick-004.ogg"),
+    TICK_004("tick-004.wav"),
     /** Tie - A brief, dramatic musical sting that signals a "tie" or draw outcome, often used in competitive games or score displays. */
-    TIE("tie.ogg"),
+    TIE("tie.wav"),
     /** Tie Breaker - An intense, urgent musical sting, perfect for announcing a "tie-breaker" scenario or a sudden, critical decision point in a game. */
-    TIE_BREAKER("tie-breaker.ogg"),
+    TIE_BREAKER("tie-breaker.wav"),
     /** Time - A short, dramatic or impactful musical cue, ideal for indicating a time-related event like a timer start, pause, or a new time-based challenge. */
-    TIME("time.ogg"),
+    TIME("time.wav"),
     /** Toggle 001 - A quick, digital click or short burst of sound, ideal for confirming the state change of a toggle switch or button. */
-    TOGGLE_001("toggle-001.ogg"),
+    TOGGLE_001("toggle-001.wav"),
     /** Toggle 002 - A quick, digital click or short burst of sound, ideal for confirming the state change of a toggle switch or button. */
-    TOGGLE_002("toggle-002.ogg"),
+    TOGGLE_002("toggle-002.wav"),
     /** Toggle 003 - A quick, digital click or short burst of sound, ideal for confirming the state change of a toggle switch or button. */
-    TOGGLE_003("toggle-003.ogg"),
+    TOGGLE_003("toggle-003.wav"),
     /** Toggle 004 - A quick, digital click or short burst of sound, ideal for confirming the state change of a toggle switch or button. */
-    TOGGLE_004("toggle-004.ogg"),
+    TOGGLE_004("toggle-004.wav"),
     /** Tone 1 - A simple, singular musical tone or beep, perfect for subtle feedback like a successful input, a menu selection, or a basic notification. */
-    TONE_1("tone-1.ogg"),
+    TONE_1("tone-1.wav"),
     /** Two Tone 1 - A short, two-note melodic chime, ideal for positive feedback such as a successful action, a small achievement, or a new message notification. */
-    TWO_TONE_1("two-tone-1.ogg"),
+    TWO_TONE_1("two-tone-1.wav"),
     /** Two Tone 2 - A short, two-note melodic chime, ideal for positive feedback such as a successful action, a small achievement, or a new message notification. */
-    TWO_TONE_2("two-tone-2.ogg"),
+    TWO_TONE_2("two-tone-2.wav"),
     /** Voiceover Pack Female 1 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_1("voiceover-pack-female-1.ogg"),
+    VOICEOVER_PACK_FEMALE_1("voiceover-pack-female-1.wav"),
     /** Voiceover Pack Female 10 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_10("voiceover-pack-female-10.ogg"),
+    VOICEOVER_PACK_FEMALE_10("voiceover-pack-female-10.wav"),
     /** Voiceover Pack Female 2 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_2("voiceover-pack-female-2.ogg"),
+    VOICEOVER_PACK_FEMALE_2("voiceover-pack-female-2.wav"),
     /** Voiceover Pack Female 3 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_3("voiceover-pack-female-3.ogg"),
+    VOICEOVER_PACK_FEMALE_3("voiceover-pack-female-3.wav"),
     /** Voiceover Pack Female 4 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_4("voiceover-pack-female-4.ogg"),
+    VOICEOVER_PACK_FEMALE_4("voiceover-pack-female-4.wav"),
     /** Voiceover Pack Female 5 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_5("voiceover-pack-female-5.ogg"),
+    VOICEOVER_PACK_FEMALE_5("voiceover-pack-female-5.wav"),
     /** Voiceover Pack Female 6 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_6("voiceover-pack-female-6.ogg"),
+    VOICEOVER_PACK_FEMALE_6("voiceover-pack-female-6.wav"),
     /** Voiceover Pack Female 7 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_7("voiceover-pack-female-7.ogg"),
+    VOICEOVER_PACK_FEMALE_7("voiceover-pack-female-7.wav"),
     /** Voiceover Pack Female 8 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_8("voiceover-pack-female-8.ogg"),
+    VOICEOVER_PACK_FEMALE_8("voiceover-pack-female-8.wav"),
     /** Voiceover Pack Female 9 - A clear, professional female voice delivering a short spoken phrase, ideal for game prompts, tutorial instructions, or informational alerts in a UI. */
-    VOICEOVER_PACK_FEMALE_9("voiceover-pack-female-9.ogg"),
+    VOICEOVER_PACK_FEMALE_9("voiceover-pack-female-9.wav"),
     /** Voiceover Pack Female Congratulations - A clear female voice states "Congratulations", ideal for celebrating achievements or successful completions in games or apps. */
-    VOICEOVER_PACK_FEMALE_CONGRATULATIONS("voiceover-pack-female-congratulations.ogg"),
+    VOICEOVER_PACK_FEMALE_CONGRATULATIONS("voiceover-pack-female-congratulations.wav"),
     /** Voiceover Pack Female Correct - A female voice says "Correct", perfect for providing positive feedback on user input or quiz answers. */
-    VOICEOVER_PACK_FEMALE_CORRECT("voiceover-pack-female-correct.ogg"),
+    VOICEOVER_PACK_FEMALE_CORRECT("voiceover-pack-female-correct.wav"),
     /** Voiceover Pack Female Final Round - A female voice announces "Final Round", suitable for indicating the last stage or a critical phase in a game or interactive experience. */
-    VOICEOVER_PACK_FEMALE_FINAL_ROUND("voiceover-pack-female-final-round.ogg"),
+    VOICEOVER_PACK_FEMALE_FINAL_ROUND("voiceover-pack-female-final-round.wav"),
     /** Voiceover Pack Female Game Over - A female voice dramatically declares "Game Over", ideal for signaling the end of a game session due to loss or completion. */
-    VOICEOVER_PACK_FEMALE_GAME_OVER("voiceover-pack-female-game-over.ogg"),
+    VOICEOVER_PACK_FEMALE_GAME_OVER("voiceover-pack-female-game-over.wav"),
     /** Voiceover Pack Female Go - A female voice exclaims "Go!", perfect for initiating an action, starting a race, or prompting immediate user input. */
-    VOICEOVER_PACK_FEMALE_GO("voiceover-pack-female-go.ogg"),
+    VOICEOVER_PACK_FEMALE_GO("voiceover-pack-female-go.wav"),
     /** Voiceover Pack Female Hurry Up - A female voice urges "Hurry Up", suitable for time-sensitive prompts or indicating a need for faster action in a game. */
-    VOICEOVER_PACK_FEMALE_HURRY_UP("voiceover-pack-female-hurry-up.ogg"),
+    VOICEOVER_PACK_FEMALE_HURRY_UP("voiceover-pack-female-hurry-up.wav"),
     /** Voiceover Pack Female Its A Tie - A female voice announces "It's a Tie", ideal for indicating a drawn result in a game or competition. */
-    VOICEOVER_PACK_FEMALE_ITS_A_TIE("voiceover-pack-female-its-a-tie.ogg"),
+    VOICEOVER_PACK_FEMALE_ITS_A_TIE("voiceover-pack-female-its-a-tie.wav"),
     /** Voiceover Pack Female Level - A female voice states "Level", which can be used as part of a level announcement or to indicate progression in a game. */
-    VOICEOVER_PACK_FEMALE_LEVEL("voiceover-pack-female-level.ogg"),
+    VOICEOVER_PACK_FEMALE_LEVEL("voiceover-pack-female-level.wav"),
     /** Voiceover Pack Female Level Up - A female voice enthusiastically proclaims "Level Up", perfect for celebrating player progression and increased abilities in a game. */
-    VOICEOVER_PACK_FEMALE_LEVEL_UP("voiceover-pack-female-level-up.ogg"),
+    VOICEOVER_PACK_FEMALE_LEVEL_UP("voiceover-pack-female-level-up.wav"),
     /** Voiceover Pack Female Mission Completed - A female voice declares "Mission Completed", ideal for confirming successful task achievement or objective completion in a game or app. */
-    VOICEOVER_PACK_FEMALE_MISSION_COMPLETED("voiceover-pack-female-mission-completed.ogg"),
+    VOICEOVER_PACK_FEMALE_MISSION_COMPLETED("voiceover-pack-female-mission-completed.wav"),
     /** Voiceover Pack Female Mission Failed - A female voice announces "Mission Failed", suitable for indicating the unsuccessful completion of a task or objective in a game or app. */
-    VOICEOVER_PACK_FEMALE_MISSION_FAILED("voiceover-pack-female-mission-failed.ogg"),
+    VOICEOVER_PACK_FEMALE_MISSION_FAILED("voiceover-pack-female-mission-failed.wav"),
     /** Voiceover Pack Female New Highscore - A female voice announces "New Highscore", perfect for celebrating a player's personal best achievement in a game. */
-    VOICEOVER_PACK_FEMALE_NEW_HIGHSCORE("voiceover-pack-female-new-highscore.ogg"),
+    VOICEOVER_PACK_FEMALE_NEW_HIGHSCORE("voiceover-pack-female-new-highscore.wav"),
     /** Voiceover Pack Female Objective Achieved - A female voice declares "Objective Achieved", ideal for confirming the successful completion of a specific goal in a game or interactive experience. */
-    VOICEOVER_PACK_FEMALE_OBJECTIVE_ACHIEVED("voiceover-pack-female-objective-achieved.ogg"),
+    VOICEOVER_PACK_FEMALE_OBJECTIVE_ACHIEVED("voiceover-pack-female-objective-achieved.wav"),
     /** Voiceover Pack Female Power Up - A female voice announces "Power Up", suitable for indicating the activation or acquisition of a special ability or item in a game. */
-    VOICEOVER_PACK_FEMALE_POWER_UP("voiceover-pack-female-power-up.ogg"),
+    VOICEOVER_PACK_FEMALE_POWER_UP("voiceover-pack-female-power-up.wav"),
     /** Voiceover Pack Female Ready - A female voice states "Ready", perfect for signaling the beginning of an event or indicating readiness to proceed in a game or application. */
-    VOICEOVER_PACK_FEMALE_READY("voiceover-pack-female-ready.ogg"),
+    VOICEOVER_PACK_FEMALE_READY("voiceover-pack-female-ready.wav"),
     /** Voiceover Pack Female Round - A female voice states "Round", which can be used as part of a round announcement or to indicate progression in a game. */
-    VOICEOVER_PACK_FEMALE_ROUND("voiceover-pack-female-round.ogg"),
+    VOICEOVER_PACK_FEMALE_ROUND("voiceover-pack-female-round.wav"),
     /** Voiceover Pack Female Set - A female voice states "Set", typically used as part of a "Ready, Set, Go!" sequence or to indicate preparation. */
-    VOICEOVER_PACK_FEMALE_SET("voiceover-pack-female-set.ogg"),
+    VOICEOVER_PACK_FEMALE_SET("voiceover-pack-female-set.wav"),
     /** Voiceover Pack Female Time Over - A female voice announces "Time Over", suitable for indicating that a time limit has been reached in a game or timed activity. */
-    VOICEOVER_PACK_FEMALE_TIME_OVER("voiceover-pack-female-time-over.ogg"),
+    VOICEOVER_PACK_FEMALE_TIME_OVER("voiceover-pack-female-time-over.wav"),
     /** Voiceover Pack Female War Call For Backup - A female voice urgently says "Call for backup", ideal for a strategic request for assistance in a military-themed game. */
-    VOICEOVER_PACK_FEMALE_WAR_CALL_FOR_BACKUP("voiceover-pack-female-war-call-for-backup.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_CALL_FOR_BACKUP("voiceover-pack-female-war-call-for-backup.wav"),
     /** Voiceover Pack Female War Cover Me - A female voice urgently requests "Cover me", suitable for a tactical command in a combat-oriented game. */
-    VOICEOVER_PACK_FEMALE_WAR_COVER_ME("voiceover-pack-female-war-cover-me.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_COVER_ME("voiceover-pack-female-war-cover-me.wav"),
     /** Voiceover Pack Female War Fire In The Hole - A female voice warns "Fire in the hole!", perfect for indicating a thrown explosive or a dangerous area in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_FIRE_IN_THE_HOLE("voiceover-pack-female-war-fire-in-the-hole.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_FIRE_IN_THE_HOLE("voiceover-pack-female-war-fire-in-the-hole.wav"),
     /** Voiceover Pack Female War Get Down - A female voice urgently commands "Get down!", ideal for a tactical warning to take cover in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_GET_DOWN("voiceover-pack-female-war-get-down.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_GET_DOWN("voiceover-pack-female-war-get-down.wav"),
     /** Voiceover Pack Female War Go Go Go - A female voice enthusiastically commands "Go, go, go!", perfect for initiating a rapid advance or charge in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_GO_GO_GO("voiceover-pack-female-war-go-go-go.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_GO_GO_GO("voiceover-pack-female-war-go-go-go.wav"),
     /** Voiceover Pack Female War Look Out - A female voice urgently warns "Look out!", suitable for alerting players to immediate danger or threats in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_LOOK_OUT("voiceover-pack-female-war-look-out.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_LOOK_OUT("voiceover-pack-female-war-look-out.wav"),
     /** Voiceover Pack Female War Medic - A female voice urgently calls "Medic!", ideal for requesting medical assistance in a combat or survival game. */
-    VOICEOVER_PACK_FEMALE_WAR_MEDIC("voiceover-pack-female-war-medic.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_MEDIC("voiceover-pack-female-war-medic.wav"),
     /** Voiceover Pack Female War Reloading - A female voice announces "Reloading", perfect for informing teammates of a weapon reload in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_RELOADING("voiceover-pack-female-war-reloading.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_RELOADING("voiceover-pack-female-war-reloading.wav"),
     /** Voiceover Pack Female War Rpg - A female voice warns "RPG!", suitable for alerting players to an incoming rocket-propelled grenade in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_RPG("voiceover-pack-female-war-rpg.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_RPG("voiceover-pack-female-war-rpg.wav"),
     /** Voiceover Pack Female War Sniper - A female voice warns "Sniper!", ideal for alerting players to the presence of an enemy sniper in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_SNIPER("voiceover-pack-female-war-sniper.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_SNIPER("voiceover-pack-female-war-sniper.wav"),
     /** Voiceover Pack Female War Target Destroyed - A female voice confirms "Target destroyed", perfect for indicating the successful elimination of an enemy or objective in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_TARGET_DESTROYED("voiceover-pack-female-war-target-destroyed.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_TARGET_DESTROYED("voiceover-pack-female-war-target-destroyed.wav"),
     /** Voiceover Pack Female War Target Engaged - A female voice announces "Target engaged", suitable for indicating that an enemy target has been identified and is being attacked in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_TARGET_ENGAGED("voiceover-pack-female-war-target-engaged.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_TARGET_ENGAGED("voiceover-pack-female-war-target-engaged.wav"),
     /** Voiceover Pack Female War Watch My Back - A female voice requests "Watch my back", ideal for asking for protective cover from teammates in a combat game. */
-    VOICEOVER_PACK_FEMALE_WAR_WATCH_MY_BACK("voiceover-pack-female-war-watch-my-back.ogg"),
+    VOICEOVER_PACK_FEMALE_WAR_WATCH_MY_BACK("voiceover-pack-female-war-watch-my-back.wav"),
     /** Voiceover Pack Female Wrong - A female voice states "Wrong", suitable for providing negative feedback on incorrect user input or quiz answers. */
-    VOICEOVER_PACK_FEMALE_WRONG("voiceover-pack-female-wrong.ogg"),
+    VOICEOVER_PACK_FEMALE_WRONG("voiceover-pack-female-wrong.wav"),
     /** Voiceover Pack Female You Lose - A female voice dramatically announces "You lose", ideal for signaling player defeat in a game or competition. */
-    VOICEOVER_PACK_FEMALE_YOU_LOSE("voiceover-pack-female-you-lose.ogg"),
+    VOICEOVER_PACK_FEMALE_YOU_LOSE("voiceover-pack-female-you-lose.wav"),
     /** Voiceover Pack Female You Win - A female voice triumphantly proclaims "You win", perfect for celebrating player victory in a game or competition. */
-    VOICEOVER_PACK_FEMALE_YOU_WIN("voiceover-pack-female-you-win.ogg"),
+    VOICEOVER_PACK_FEMALE_YOU_WIN("voiceover-pack-female-you-win.wav"),
     /** Voiceover Pack Fighter 1 - A male voice announces "One", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_1("voiceover-pack-fighter-1.ogg"),
+    VOICEOVER_PACK_FIGHTER_1("voiceover-pack-fighter-1.wav"),
     /** Voiceover Pack Fighter 10 - A male voice announces "Ten", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_10("voiceover-pack-fighter-10.ogg"),
+    VOICEOVER_PACK_FIGHTER_10("voiceover-pack-fighter-10.wav"),
     /** Voiceover Pack Fighter 2 - A male voice announces "Two", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_2("voiceover-pack-fighter-2.ogg"),
+    VOICEOVER_PACK_FIGHTER_2("voiceover-pack-fighter-2.wav"),
     /** Voiceover Pack Fighter 3 - A male voice announces "Three", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_3("voiceover-pack-fighter-3.ogg"),
+    VOICEOVER_PACK_FIGHTER_3("voiceover-pack-fighter-3.wav"),
     /** Voiceover Pack Fighter 4 - A male voice announces "Four", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_4("voiceover-pack-fighter-4.ogg"),
+    VOICEOVER_PACK_FIGHTER_4("voiceover-pack-fighter-4.wav"),
     /** Voiceover Pack Fighter 5 - A male voice announces "Five", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_5("voiceover-pack-fighter-5.ogg"),
+    VOICEOVER_PACK_FIGHTER_5("voiceover-pack-fighter-5.wav"),
     /** Voiceover Pack Fighter 6 - A male voice announces "Six", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_6("voiceover-pack-fighter-6.ogg"),
+    VOICEOVER_PACK_FIGHTER_6("voiceover-pack-fighter-6.wav"),
     /** Voiceover Pack Fighter 7 - A male voice announces "Seven", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_7("voiceover-pack-fighter-7.ogg"),
+    VOICEOVER_PACK_FIGHTER_7("voiceover-pack-fighter-7.wav"),
     /** Voiceover Pack Fighter 8 - A male voice announces "Eight", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_8("voiceover-pack-fighter-8.ogg"),
+    VOICEOVER_PACK_FIGHTER_8("voiceover-pack-fighter-8.wav"),
     /** Voiceover Pack Fighter 9 - A male voice announces "Nine", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_FIGHTER_9("voiceover-pack-fighter-9.ogg"),
+    VOICEOVER_PACK_FIGHTER_9("voiceover-pack-fighter-9.wav"),
     /** Voiceover Pack Fighter Final Round - A male voice announces "Final Round", suitable for indicating the last stage or a critical phase in a fighting game or interactive experience. */
-    VOICEOVER_PACK_FIGHTER_FINAL_ROUND("voiceover-pack-fighter-final-round.ogg"),
+    VOICEOVER_PACK_FIGHTER_FINAL_ROUND("voiceover-pack-fighter-final-round.wav"),
     /** Voiceover Pack Fighter Game Over - A male voice dramatically declares "Game Over", ideal for signaling the end of a fighting game session due to loss or completion. */
-    VOICEOVER_PACK_FIGHTER_GAME_OVER("voiceover-pack-fighter-game-over.ogg"),
+    VOICEOVER_PACK_FIGHTER_GAME_OVER("voiceover-pack-fighter-game-over.wav"),
     /** Voiceover Pack Fighter Ready - A male voice states "Ready", perfect for signaling the beginning of an event or indicating readiness to proceed in a fighting game. */
-    VOICEOVER_PACK_FIGHTER_READY("voiceover-pack-fighter-ready.ogg"),
+    VOICEOVER_PACK_FIGHTER_READY("voiceover-pack-fighter-ready.wav"),
     /** Voiceover Pack Fighter You Lose - A male voice dramatically announces "You lose", ideal for signaling player defeat in a fighting game or competition. */
-    VOICEOVER_PACK_FIGHTER_YOU_LOSE("voiceover-pack-fighter-you-lose.ogg"),
+    VOICEOVER_PACK_FIGHTER_YOU_LOSE("voiceover-pack-fighter-you-lose.wav"),
     /** Voiceover Pack Fighter You Win - A male voice triumphantly proclaims "You win", perfect for celebrating player victory in a fighting game or competition. */
-    VOICEOVER_PACK_FIGHTER_YOU_WIN("voiceover-pack-fighter-you-win.ogg"),
+    VOICEOVER_PACK_FIGHTER_YOU_WIN("voiceover-pack-fighter-you-win.wav"),
     /** Voiceover Pack Male 1 - A male voice announces "One", often used as a count, sequence indicator, or part of a multi-stage instruction in a game or app. */
-    VOICEOVER_PACK_MALE_1("voiceover-pack-male-1.ogg"),
+    VOICEOVER_PACK_MALE_1("voiceover-pack-male-1.wav"),
     /** Voiceover Pack Male 10 - A male voiceover stating "ten", ideal for countdowns, numerical selections, or game round announcements. */
-    VOICEOVER_PACK_MALE_10("voiceover-pack-male-10.ogg"),
+    VOICEOVER_PACK_MALE_10("voiceover-pack-male-10.wav"),
     /** Voiceover Pack Male 2 - A male voiceover stating "two", suitable for step-by-step instructions, numerical inputs, or turn indicators in games. */
-    VOICEOVER_PACK_MALE_2("voiceover-pack-male-2.ogg"),
+    VOICEOVER_PACK_MALE_2("voiceover-pack-male-2.wav"),
     /** Voiceover Pack Male 3 - A male voiceover stating "three", perfect for countdowns, multi-stage processes, or indicating quantities. */
-    VOICEOVER_PACK_MALE_3("voiceover-pack-male-3.ogg"),
+    VOICEOVER_PACK_MALE_3("voiceover-pack-male-3.wav"),
     /** Voiceover Pack Male 4 - A male voiceover stating "four", useful for sequential actions, numerical feedback, or game progress updates. */
-    VOICEOVER_PACK_MALE_4("voiceover-pack-male-4.ogg"),
+    VOICEOVER_PACK_MALE_4("voiceover-pack-male-4.wav"),
     /** Voiceover Pack Male 5 - A male voiceover stating "five", ideal for final steps in a sequence, mid-point markers, or numerical selection. */
-    VOICEOVER_PACK_MALE_5("voiceover-pack-male-5.ogg"),
+    VOICEOVER_PACK_MALE_5("voiceover-pack-male-5.wav"),
     /** Voiceover Pack Male 6 - A male voiceover stating "six", suitable for tracking multiple items, sequential steps, or game levels. */
-    VOICEOVER_PACK_MALE_6("voiceover-pack-male-6.ogg"),
+    VOICEOVER_PACK_MALE_6("voiceover-pack-male-6.wav"),
     /** Voiceover Pack Male 7 - A male voiceover stating "seven", useful for complex sequences, lucky number indicators, or numerical confirmation. */
-    VOICEOVER_PACK_MALE_7("voiceover-pack-male-7.ogg"),
+    VOICEOVER_PACK_MALE_7("voiceover-pack-male-7.wav"),
     /** Voiceover Pack Male 8 - A male voiceover stating "eight", appropriate for numerical feedback, inventory counts, or game stage markers. */
-    VOICEOVER_PACK_MALE_8("voiceover-pack-male-8.ogg"),
+    VOICEOVER_PACK_MALE_8("voiceover-pack-male-8.wav"),
     /** Voiceover Pack Male 9 - A male voiceover stating "nine", ideal for nearing completion, final counts, or high numerical indicators. */
-    VOICEOVER_PACK_MALE_9("voiceover-pack-male-9.ogg"),
+    VOICEOVER_PACK_MALE_9("voiceover-pack-male-9.wav"),
     /** Voiceover Pack Male Congratulations - A male voiceover exclaiming "Congratulations!", perfect for acknowledging user achievements, game victories, or successful task completion. */
-    VOICEOVER_PACK_MALE_CONGRATULATIONS("voiceover-pack-male-congratulations.ogg"),
+    VOICEOVER_PACK_MALE_CONGRATULATIONS("voiceover-pack-male-congratulations.wav"),
     /** Voiceover Pack Male Correct - A male voiceover stating "Correct!", suitable for positive feedback on user input, quiz answers, or successful actions. */
-    VOICEOVER_PACK_MALE_CORRECT("voiceover-pack-male-correct.ogg"),
+    VOICEOVER_PACK_MALE_CORRECT("voiceover-pack-male-correct.wav"),
     /** Voiceover Pack Male Final Round - A male voiceover announcing "Final Round!", ideal for indicating the last stage of a game, competition, or multi-step process. */
-    VOICEOVER_PACK_MALE_FINAL_ROUND("voiceover-pack-male-final-round.ogg"),
+    VOICEOVER_PACK_MALE_FINAL_ROUND("voiceover-pack-male-final-round.wav"),
     /** Voiceover Pack Male Game Over - A male voiceover announcing "Game Over!", perfect for signaling the end of a game session due to loss or completion. */
-    VOICEOVER_PACK_MALE_GAME_OVER("voiceover-pack-male-game-over.ogg"),
+    VOICEOVER_PACK_MALE_GAME_OVER("voiceover-pack-male-game-over.wav"),
     /** Voiceover Pack Male Go - A male voiceover stating "Go!", suitable for initiating an action, starting a race, or prompting the user to begin. */
-    VOICEOVER_PACK_MALE_GO("voiceover-pack-male-go.ogg"),
+    VOICEOVER_PACK_MALE_GO("voiceover-pack-male-go.wav"),
     /** Voiceover Pack Male Hurry Up - A male voiceover urging "Hurry Up!", ideal for time-sensitive situations, indicating urgency, or prompting faster user action. */
-    VOICEOVER_PACK_MALE_HURRY_UP("voiceover-pack-male-hurry-up.ogg"),
+    VOICEOVER_PACK_MALE_HURRY_UP("voiceover-pack-male-hurry-up.wav"),
     /** Voiceover Pack Male Its A Tie - A male voiceover announcing "It's a Tie!", perfect for indicating a draw or equal outcome in a competitive context or game. */
-    VOICEOVER_PACK_MALE_ITS_A_TIE("voiceover-pack-male-its-a-tie.ogg"),
+    VOICEOVER_PACK_MALE_ITS_A_TIE("voiceover-pack-male-its-a-tie.wav"),
     /** Voiceover Pack Male Level - A male voiceover stating "Level", useful as a prefix for level announcements, such as "Level One" or "Level Up". */
-    VOICEOVER_PACK_MALE_LEVEL("voiceover-pack-male-level.ogg"),
+    VOICEOVER_PACK_MALE_LEVEL("voiceover-pack-male-level.wav"),
     /** Voiceover Pack Male Level Up - A male voiceover announcing "Level Up!", suitable for indicating progression, achievement, or unlocking new content in a game or app. */
-    VOICEOVER_PACK_MALE_LEVEL_UP("voiceover-pack-male-level-up.ogg"),
+    VOICEOVER_PACK_MALE_LEVEL_UP("voiceover-pack-male-level-up.wav"),
     /** Voiceover Pack Male Mission Completed - A male voiceover announcing "Mission Completed!", ideal for confirming the successful conclusion of a task, quest, or objective. */
-    VOICEOVER_PACK_MALE_MISSION_COMPLETED("voiceover-pack-male-mission-completed.ogg"),
+    VOICEOVER_PACK_MALE_MISSION_COMPLETED("voiceover-pack-male-mission-completed.wav"),
     /** Voiceover Pack Male Mission Failed - A male voiceover announcing "Mission Failed!", perfect for signaling an unsuccessful attempt, task failure, or game loss. */
-    VOICEOVER_PACK_MALE_MISSION_FAILED("voiceover-pack-male-mission-failed.ogg"),
+    VOICEOVER_PACK_MALE_MISSION_FAILED("voiceover-pack-male-mission-failed.wav"),
     /** Voiceover Pack Male New Highscore - A male voiceover exclaiming "New Highscore!", suitable for celebrating a personal best or breaking a record in a game or competitive app. */
-    VOICEOVER_PACK_MALE_NEW_HIGHSCORE("voiceover-pack-male-new-highscore.ogg"),
+    VOICEOVER_PACK_MALE_NEW_HIGHSCORE("voiceover-pack-male-new-highscore.wav"),
     /** Voiceover Pack Male Objective Achieved - A male voiceover announcing "Objective Achieved!", ideal for confirming the successful completion of a specific goal or target within an application or game. */
-    VOICEOVER_PACK_MALE_OBJECTIVE_ACHIEVED("voiceover-pack-male-objective-achieved.ogg"),
+    VOICEOVER_PACK_MALE_OBJECTIVE_ACHIEVED("voiceover-pack-male-objective-achieved.wav"),
     /** Voiceover Pack Male Power Up - A male voiceover announcing "Power Up!", perfect for indicating the activation of a special ability, item, or temporary boost in a game. */
-    VOICEOVER_PACK_MALE_POWER_UP("voiceover-pack-male-power-up.ogg"),
+    VOICEOVER_PACK_MALE_POWER_UP("voiceover-pack-male-power-up.wav"),
     /** Voiceover Pack Male Ready - A male voiceover stating "Ready!", suitable for pre-game announcements, indicating readiness, or prompting the user to prepare for action. */
-    VOICEOVER_PACK_MALE_READY("voiceover-pack-male-ready.ogg"),
+    VOICEOVER_PACK_MALE_READY("voiceover-pack-male-ready.wav"),
     /** Voiceover Pack Male Round - A male voiceover stating "Round", useful as a prefix for round announcements, such as "Round One" or "Next Round". */
-    VOICEOVER_PACK_MALE_ROUND("voiceover-pack-male-round.ogg"),
+    VOICEOVER_PACK_MALE_ROUND("voiceover-pack-male-round.wav"),
     /** Voiceover Pack Male Set - A male voiceover stating "Set!", ideal for the middle stage of a countdown, indicating readiness before a final "Go!". */
-    VOICEOVER_PACK_MALE_SET("voiceover-pack-male-set.ogg"),
+    VOICEOVER_PACK_MALE_SET("voiceover-pack-male-set.wav"),
     /** Voiceover Pack Male Time Over - A male voiceover announcing "Time Over!", perfect for signaling the expiration of a timer, a time-limited task, or the end of a round. */
-    VOICEOVER_PACK_MALE_TIME_OVER("voiceover-pack-male-time-over.ogg"),
+    VOICEOVER_PACK_MALE_TIME_OVER("voiceover-pack-male-time-over.wav"),
     /** Voiceover Pack Male War Call For Backup - A male voiceover urgently requesting "Call for Backup!", suitable for combat scenarios in games where player assistance is needed. */
-    VOICEOVER_PACK_MALE_WAR_CALL_FOR_BACKUP("voiceover-pack-male-war-call-for-backup.ogg"),
+    VOICEOVER_PACK_MALE_WAR_CALL_FOR_BACKUP("voiceover-pack-male-war-call-for-backup.wav"),
     /** Voiceover Pack Male War Cover Me - A male voiceover commanding "Cover Me!", ideal for tactical communication in a combat game, requesting suppressive fire or protection. */
-    VOICEOVER_PACK_MALE_WAR_COVER_ME("voiceover-pack-male-war-cover-me.ogg"),
+    VOICEOVER_PACK_MALE_WAR_COVER_ME("voiceover-pack-male-war-cover-me.wav"),
     /** Voiceover Pack Male War Fire In The Hole - A male voiceover warning "Fire in the Hole!", perfect for alerting teammates to an incoming explosive or grenade in a combat game. */
-    VOICEOVER_PACK_MALE_WAR_FIRE_IN_THE_HOLE("voiceover-pack-male-war-fire-in-the-hole.ogg"),
+    VOICEOVER_PACK_MALE_WAR_FIRE_IN_THE_HOLE("voiceover-pack-male-war-fire-in-the-hole.wav"),
     /** Voiceover Pack Male War Get Down - A male voiceover commanding "Get Down!", suitable for urgent warnings or tactical instructions in a combat game, indicating immediate danger. */
-    VOICEOVER_PACK_MALE_WAR_GET_DOWN("voiceover-pack-male-war-get-down.ogg"),
+    VOICEOVER_PACK_MALE_WAR_GET_DOWN("voiceover-pack-male-war-get-down.wav"),
     /** Voiceover Pack Male War Go Go Go - A male voiceover urgently commanding "Go! Go! Go!", ideal for initiating a rapid advance or charge in a combat game. */
-    VOICEOVER_PACK_MALE_WAR_GO_GO_GO("voiceover-pack-male-war-go-go-go.ogg"),
+    VOICEOVER_PACK_MALE_WAR_GO_GO_GO("voiceover-pack-male-war-go-go-go.wav"),
     /** Voiceover Pack Male War Look Out - A male voiceover warning "Look Out!", perfect for alerting the user or teammates to immediate danger or an approaching threat in a game. */
-    VOICEOVER_PACK_MALE_WAR_LOOK_OUT("voiceover-pack-male-war-look-out.ogg"),
+    VOICEOVER_PACK_MALE_WAR_LOOK_OUT("voiceover-pack-male-war-look-out.wav"),
     /** Voiceover Pack Male War Medic - A male voiceover urgently calling "Medic!", suitable for requesting medical assistance or revival in a combat game. */
-    VOICEOVER_PACK_MALE_WAR_MEDIC("voiceover-pack-male-war-medic.ogg"),
+    VOICEOVER_PACK_MALE_WAR_MEDIC("voiceover-pack-male-war-medic.wav"),
     /** Voiceover Pack Male War Reloading - A male voiceover announcing "Reloading!", ideal for tactical communication in a combat game, informing teammates of weapon reloading. */
-    VOICEOVER_PACK_MALE_WAR_RELOADING("voiceover-pack-male-war-reloading.ogg"),
+    VOICEOVER_PACK_MALE_WAR_RELOADING("voiceover-pack-male-war-reloading.wav"),
     /** Voiceover Pack Male War Rpg - A male voiceover announcing "RPG!", perfect for warning teammates about an incoming Rocket Propelled Grenade in a combat game. */
-    VOICEOVER_PACK_MALE_WAR_RPG("voiceover-pack-male-war-rpg.ogg"),
+    VOICEOVER_PACK_MALE_WAR_RPG("voiceover-pack-male-war-rpg.wav"),
     /** Voiceover Pack Male War Sniper - A male voiceover warning "Sniper!", suitable for tactical communication in a combat game, alerting to an enemy sniper presence. */
-    VOICEOVER_PACK_MALE_WAR_SNIPER("voiceover-pack-male-war-sniper.ogg"),
+    VOICEOVER_PACK_MALE_WAR_SNIPER("voiceover-pack-male-war-sniper.wav"),
     /** Voiceover Pack Male War Target Destroyed - A male voiceover announcing "Target Destroyed!", ideal for confirming the elimination of an enemy or objective in a combat game. */
-    VOICEOVER_PACK_MALE_WAR_TARGET_DESTROYED("voiceover-pack-male-war-target-destroyed.ogg"),
+    VOICEOVER_PACK_MALE_WAR_TARGET_DESTROYED("voiceover-pack-male-war-target-destroyed.wav"),
     /** Voiceover Pack Male War Target Engaged - A male voiceover announcing "Target Engaged!", perfect for tactical communication in a combat game, indicating that an enemy is being attacked. */
-    VOICEOVER_PACK_MALE_WAR_TARGET_ENGAGED("voiceover-pack-male-war-target-engaged.ogg"),
+    VOICEOVER_PACK_MALE_WAR_TARGET_ENGAGED("voiceover-pack-male-war-target-engaged.wav"),
     /** Voiceover Pack Male War Watch My Back - A male voiceover requesting "Watch My Back!", suitable for tactical communication in a combat game, asking teammates for protection. */
-    VOICEOVER_PACK_MALE_WAR_WATCH_MY_BACK("voiceover-pack-male-war-watch-my-back.ogg"),
+    VOICEOVER_PACK_MALE_WAR_WATCH_MY_BACK("voiceover-pack-male-war-watch-my-back.wav"),
     /** Voiceover Pack Male Wrong - A male voiceover stating "Wrong!", ideal for providing negative feedback on incorrect user input, quiz answers, or failed actions. */
-    VOICEOVER_PACK_MALE_WRONG("voiceover-pack-male-wrong.ogg"),
+    VOICEOVER_PACK_MALE_WRONG("voiceover-pack-male-wrong.wav"),
     /** Voiceover Pack Male You Lose - A male voiceover announcing "You Lose!", perfect for clearly indicating a game loss or the failure of a major challenge. */
-    VOICEOVER_PACK_MALE_YOU_LOSE("voiceover-pack-male-you-lose.ogg"),
+    VOICEOVER_PACK_MALE_YOU_LOSE("voiceover-pack-male-you-lose.wav"),
     /** Voiceover Pack Male You Win - A male voiceover announcing "You Win!", suitable for celebrating a victory, successful completion of a game, or major achievement. */
-    VOICEOVER_PACK_MALE_YOU_WIN("voiceover-pack-male-you-win.ogg"),
+    VOICEOVER_PACK_MALE_YOU_WIN("voiceover-pack-male-you-win.wav"),
     /** War Hold - A short, sharp vocal command "Hold", ideal for tactical game scenarios to pause movement or maintain a position. */
-    WAR_HOLD("war-hold.ogg"),
+    WAR_HOLD("war-hold.wav"),
     /** War Suppressing Fire - A male voiceover announcing "Suppressing Fire!", suitable for tactical communication in a combat game, indicating the initiation of suppressive action. */
-    WAR_SUPPRESSING_FIRE("war-suppressing-fire.ogg"),
+    WAR_SUPPRESSING_FIRE("war-suppressing-fire.wav"),
     /** War Supressing Fire - A male voiceover announcing "Supressing Fire!", suitable for tactical communication in a combat game, indicating the initiation of suppressive action. */
-    WAR_SUPRESSING_FIRE("war-supressing-fire.ogg"),
+    WAR_SUPRESSING_FIRE("war-supressing-fire.wav"),
     /** Winner - A celebratory sound effect indicating "Winner", ideal for announcing a victor in a game, competition, or successful outcome. */
-    WINNER("winner.ogg"),
+    WINNER("winner.wav"),
     /** Zap 1 - A distinct, short electrical zap sound effect, suitable for laser gun firing, energy pulses, or interactive element feedback. */
-    ZAP_1("zap-1.ogg"),
+    ZAP_1("zap-1.wav"),
     /** Zap 2 - A slightly longer and more intense electrical zap sound effect, ideal for powerful energy attacks, force fields, or system warnings. */
-    ZAP_2("zap-2.ogg"),
+    ZAP_2("zap-2.wav"),
     /** Zap Three Tone Down - A distinctive three-tone descending zap sound, excellent for indicating a power-down, error, failed action, or a 'wrong answer' in a UI or game. */
-    ZAP_THREE_TONE_DOWN("zap-three-tone-down.ogg"),
+    ZAP_THREE_TONE_DOWN("zap-three-tone-down.wav"),
     /** Zap Three Tone Up - This sound features three distinct, ascending tones, ideal for signaling a successful progression, completion, or a positive achievement within a user interface. */
-    ZAP_THREE_TONE_UP("zap-three-tone-up.ogg"),
+    ZAP_THREE_TONE_UP("zap-three-tone-up.wav"),
     /** Zap Two Tone - A crisp, two-tone sound perfect for indicating a simple user interaction like a button press, toggle, selection, or a subtle status change. */
-    ZAP_TWO_TONE("zap-two-tone.ogg"),
+    ZAP_TWO_TONE("zap-two-tone.wav"),
     /** Zap Two Tone 2 - This is a versatile two-tone sound suitable for conveying general feedback, a light alert, or confirming a user action in an application. */
-    ZAP_TWO_TONE_2("zap-two-tone-2.ogg");
+    ZAP_TWO_TONE_2("zap-two-tone-2.wav");
 
     private final String filename;
 
@@ -1415,7 +1414,7 @@ public enum FreeSound {
         this.filename = filename;
     }
 
-    /** Bare filename of the .ogg audio file, e.g. "click-001.ogg". */
+    /** Bare filename of the .wav audio file, e.g. "click-001.wav". */
     public String filename() {
         return filename;
     }
